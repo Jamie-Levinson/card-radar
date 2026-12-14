@@ -732,6 +732,50 @@ button.leadPhoto:hover .listingImage{transform:scale(1.035)}
 }
 @media(max-width:388px){.marketChoices{grid-template-columns:1fr}.rowDetail{column-gap:5px}.rowDetail .leadMeta svg{display:none}}
 @media(max-width:354px){#liveSearch svg{display:none}.inboxHead h1{font-size:1.56rem}.rowDetail{font-size:.68rem}.mailTabs{justify-content:space-between}}
+
+.limitsCard{margin-top:5px;padding:21px 20px 18px;overflow:hidden;border-radius:17px}
+.limitsHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.limitsHead h2{font-size:1.13rem;line-height:1.3}
+#limitGrades{display:flex;width:auto;flex:none;padding:3px;gap:3px}
+#limitGrades button{font-size:.8rem;white-space:nowrap;padding:5px 12px;min-height:29px}
+#limitGrades button[aria-pressed=true]{color:var(--lime)}
+#limitCopy{margin:9px 0 15px}#limitCopy,#limitFoot{font-size:.85rem;line-height:1.5}
+#limitFoot{margin-top:14px}
+.limitLine{display:grid;grid-template-columns:minmax(0,1.85fr) repeat(3,minmax(0,1fr));align-items:center;border-bottom:1px solid var(--line);padding:9px 0;gap:9px;font-variant-numeric:tabular-nums;font-size:.92rem;letter-spacing:-.02em}
+.limitLine>*{min-width:0;text-align:right;justify-content:flex-end}
+.limitLine>:first-child{text-align:left;justify-content:flex-start}
+.limitHeader{color:var(--muted);font-size:.785rem;font-weight:510;padding:5px 0 10px}
+.limitPlayer{display:flex;gap:11px;align-items:center;padding:0}
+.limitPlayer .miniPic{width:40px;height:42px;border-radius:8px;flex:none}
+.limitPlayer b{font-size:.936rem;font-weight:590;white-space:normal;letter-spacing:-.028em}
+.limitPlayer:hover b{color:var(--lime)}
+.limitPlayer small{display:block;font-weight:440;font-size:.76rem;margin-top:3px}
+.limitPlayer .limited{color:var(--amber)}
+.priceSearch{display:inline-flex;align-items:center;gap:5px;color:var(--lime);font-weight:550;text-decoration:none;min-height:38px}
+.priceSearch svg{opacity:.7}
+.priceSearch:hover{text-decoration:underline}
+.noLimit{color:var(--muted)}
+.shortPrice{display:none}
+@media(max-width:1100px) and (min-width:901px),(max-width:745px){.shortPrice{display:inline}.fullPrice{display:none}.limitPlayer .miniPic{width:33px;height:37px}.limitLine{font-size:.86rem}.limitPlayer b{font-size:.886rem}.priceSearch svg{display:none}}
+@media(max-width:580px){
+  .limitsCard{padding:16px 14px;margin-top:0}.limitsHead{gap:11px}
+  .limitsHead h2{font-size:1.055rem}#limitGrades{width:100%}#limitGrades button{flex:1}
+  .limitLine{grid-template-columns:minmax(0,1.5fr) minmax(0,.86fr) repeat(2,minmax(0,1.05fr));gap:4px;font-size:.8rem;letter-spacing:-.03em}
+  .limitHeader{font-size:.73rem}.limitPlayer .miniPic{display:none}.limitPlayer b{font-size:.822rem}.limitPlayer small{font-size:.69rem}
+  #limitCopy,#limitFoot{font-size:.791rem}
+}
+@media(max-width:357px){.limitsCard{padding-inline:10px}.limitLine{font-size:.74rem}.limitHeader,.limitPlayer small{font-size:.638rem}.limitPlayer b{font-size:.766rem}}
+.tailActions:has(#moreRows[hidden]):has(#showHidden[hidden]){display:none}
+.limitsCard{margin-top:16px}
+
+.browserOpt{padding:20px 24px;display:flex;gap:22px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.browserOpt h2{font-size:1.08rem;margin-bottom:6px}
+.browserOpt p{max-width:740px;line-height:1.45}
+#noticeState{margin-top:5px;font-size:.84rem}
+#noticeState:empty{display:none}
+#notifyButton{flex:none}
+#notifyButton[aria-pressed=true]{color:var(--lime)}
+@media(max-width:640px){.browserOpt{padding:18px;flex-direction:column;align-items:stretch;gap:14px}}
 </style>
 </head>
 <body>
@@ -773,6 +817,12 @@ button.leadPhoto:hover .listingImage{transform:scale(1.035)}
       <div id="feedSummary" class="feedSummary"></div>
       <div id="feedRows"></div>
       <div class="tailActions"><button id="moreRows" hidden class="outline">Show more</button><button id="showHidden" class="plain" hidden>Manage hidden listings</button></div>
+      <section class="panel limitsCard" id="limitsCard" aria-label="Search by price limit">
+        <div class="limitsHead"><h2>Search by price limit</h2><div class="switch" id="limitGrades" role="group" aria-label="Grade for price limits"></div></div>
+        <p class="fine" id="limitCopy"></p>
+        <div id="limitPrices"></div>
+        <p class="fine" id="limitFoot"></p>
+      </section>
     </div>
     <aside class="rail">
       <div class="panel scanCard">
@@ -796,7 +846,7 @@ button.leadPhoto:hover .listingImage{transform:scale(1.035)}
   <div class="pageHeader">
     <h1>Deal checker</h1>
     <div class="actions">
-      <button id="reset" class="plain" title="Reset this example"><span data-ico="reset" data-size="16"></span>Reset</button>
+      <button id="reset" class="plain" title="Restore starting prices"><span data-ico="reset" data-size="16"></span>Reset</button>
       <button id="share" class="outline"><span data-ico="share" data-size="16"></span>Share deal</button>
     </div>
   </div>
@@ -883,6 +933,10 @@ button.leadPhoto:hover .listingImage{transform:scale(1.035)}
 </section>
 <section id="alerts" hidden>
   <div class="pageHeader"><h1>Alerts</h1><button class="outline" id="logAction"><span data-ico="plus"></span>Log a find</button></div>
+  <section id="browserOpt" class="panel browserOpt">
+    <div><h2>New matches in this browser</h2><p class="fine" id="notifyExplain">While this tab is open, check each new published scan for Buy It Now listings that meet your rules. Scans are run manually.</p><p class="fine" id="noticeState" role="status"></p></div>
+    <button id="notifyButton" class="outline" aria-describedby="notifyExplain" aria-pressed="false">Enable alerts</button>
+  </section>
   <div class="twoCol">
     <section class="panel inset" id="alertRecipe"></section>
     <section class="panel inset guide">
@@ -906,7 +960,7 @@ button.leadPhoto:hover .listingImage{transform:scale(1.035)}
 <script>(()=>{
 'use strict';
 const photoSrc=id=>'assets/cards/'+id+'.jpg'
-const publishedScan={"schema":2,"mode":"provider","asOf":1797288198162,"families":["matthews","bedard","celebrini","mcdavid","makar","marner"],"items":[{"id":"820450831965","venue":"ebay","watch":"marner-nm","format":"FIXED_PRICE","ask":100,"shipping":10,"market":81,"low":69.5,"n":4,"basis":"ungraded","flags":["condition","sparse"],"eligible":false,"photo":"T3oAAeSwielrF0YA","offers":true,"first":1797288011419,"seen":1797288198162,"previousAsk":null,"salesAt":1797288005001},{"id":"168700229117","venue":"ebay","watch":"marner-nm","format":"FIXED_PRICE","ask":116.9,"shipping":3.89,"market":81,"low":69.5,"n":4,"basis":"ungraded","flags":["condition","sparse"],"eligible":false,"photo":"QLYAAeSwYD5qronL","offers":true,"first":1797288011419,"seen":1797288011419,"previousAsk":null,"salesAt":1797288005001},{"id":"860223521154","venue":"ebay","watch":"marner-psa9","format":"FIXED_PRICE","ask":157.99,"shipping":14.99,"market":142.5,"low":117.75,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"tAIAAeSwiTtq-Q50","offers":true,"first":1797288011419,"seen":1797288198162,"previousAsk":null,"salesAt":1797288005001},{"id":"198814467554","venue":"ebay","watch":"marner-psa9","format":"FIXED_PRICE","ask":189.99,"shipping":12.27,"market":142.5,"low":117.75,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"P0QAAeSwyJ5rAma9","offers":true,"first":1797288011419,"seen":1797288011419,"previousAsk":null,"salesAt":1797288005001},{"id":"287778637401","venue":"ebay","watch":"bedard-nm","format":"FIXED_PRICE","ask":260,"shipping":10,"market":223.43,"low":220.25,"n":14,"basis":"ungraded","flags":["condition"],"eligible":false,"photo":"tJUAAeSwZEVrEmnl","offers":true,"first":1797287941299,"seen":1797288198162,"previousAsk":null,"salesAt":1797287937229},{"id":"820366921405","venue":"ebay","watch":"bedard-nm","format":"FIXED_PRICE","ask":274.38,"shipping":9.99,"market":223.43,"low":220.25,"n":14,"basis":"ungraded","flags":["condition"],"eligible":false,"photo":"6kMAAeSwL~lq~NIC","offers":true,"first":1797287941299,"seen":1797287941299,"previousAsk":null,"salesAt":1797287937229},{"id":"366848037215","venue":"ebay","watch":"matthews-nm","format":"FIXED_PRICE","ask":300,"shipping":9.21,"market":255.01,"low":234.38,"n":16,"basis":"ungraded","flags":["condition"],"eligible":false,"photo":"lqYAAeSwFydrDIUh","offers":false,"first":1797287939287,"seen":1797287939287,"previousAsk":null,"salesAt":1797287933153},{"id":"137999620715","venue":"ebay","watch":"bedard-psa9","format":"FIXED_PRICE","ask":330,"shipping":12,"market":281.96,"low":260.52,"n":17,"basis":"sales","flags":[],"eligible":true,"photo":"yEUAAeSwJlNrG3g6","offers":true,"first":1797287941299,"seen":1797288198162,"previousAsk":null,"salesAt":1797287937229},{"id":"287781731859","venue":"ebay","watch":"bedard-psa9","format":"FIXED_PRICE","ask":325,"shipping":25,"market":281.96,"low":260.52,"n":17,"basis":"sales","flags":[],"eligible":true,"photo":"GqIAAeSws7trFECm","offers":true,"first":1797287941299,"seen":1797288198162,"previousAsk":null,"salesAt":1797287937229},{"id":"377725582286","venue":"ebay","watch":"makar-nm","format":"FIXED_PRICE","ask":365,"shipping":0,"market":345,"low":240,"n":5,"basis":"ungraded","flags":["condition","volatile","sparse"],"eligible":false,"photo":"1GcAAeSwqW5rHKrn","offers":false,"first":1797287970363,"seen":1797288198162,"previousAsk":null,"salesAt":1797287966560},{"id":"327137930619","venue":"ebay","watch":"marner-psa10","format":"FIXED_PRICE","ask":329.93,"shipping":45.62,"market":315,"low":285.5,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"ZSMAAeSwmc1p94N~","offers":false,"first":1797288011419,"seen":1797288011419,"previousAsk":null,"salesAt":1797288005001},{"id":"377719920459","venue":"ebay","watch":"matthews-nm","format":"FIXED_PRICE","ask":385,"shipping":9.99,"market":255.01,"low":234.38,"n":16,"basis":"ungraded","flags":["condition"],"eligible":false,"photo":"GLYAAeSwWTZrHf5h","offers":true,"first":1797287939287,"seen":1797288198162,"previousAsk":null,"salesAt":1797287933153},{"id":"398366759255","venue":"ebay","watch":"makar-psa9","format":"FIXED_PRICE","ask":382.5,"shipping":13,"market":420,"low":375,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"fNsAAeSwIK1qncob","offers":true,"first":1797287970363,"seen":1797287970363,"previousAsk":null,"salesAt":1797287966560},{"id":"336880446475","venue":"ebay","watch":"makar-nm","format":"FIXED_PRICE","ask":390,"shipping":13,"market":345,"low":240,"n":5,"basis":"ungraded","flags":["condition","volatile","sparse"],"eligible":false,"photo":"UEEAAeSw~75q8j5s","offers":false,"first":1797287970363,"seen":1797287970363,"previousAsk":null,"salesAt":1797287966560},{"id":"267844582479","venue":"ebay","watch":"marner-psa10","format":"FIXED_PRICE","ask":399.99,"shipping":3.49,"market":315,"low":285.5,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"33UAAeSwA9Fq-iTB","offers":true,"first":1797288011419,"seen":1797288011419,"previousAsk":null,"salesAt":1797288005001},{"id":"287778311845","venue":"ebay","watch":"makar-psa9","format":"FIXED_PRICE","ask":424.98,"shipping":10,"market":420,"low":375,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"9rUAAeSwKv9rEhub","offers":true,"first":1797287970363,"seen":1797288198162,"previousAsk":null,"salesAt":1797287966560},{"id":"198829947812","venue":"ebay","watch":"matthews-psa9","format":"FIXED_PRICE","ask":459.99,"shipping":13.75,"market":385.02,"low":375.01,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"NQkAAeSwGuhrCi9V","offers":true,"first":1797287939287,"seen":1797287939287,"previousAsk":null,"salesAt":1797287933153},{"id":"198815903080","venue":"ebay","watch":"matthews-psa9","format":"FIXED_PRICE","ask":479.99,"shipping":9.99,"market":385.02,"low":375.01,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"egIAAeSwj4prAx9L","offers":true,"first":1797287939287,"seen":1797287939287,"previousAsk":null,"salesAt":1797287933153},{"id":"227659620596","venue":"ebay","watch":"celebrini-nm","format":"FIXED_PRICE","ask":539.99,"shipping":9.1,"market":446.5,"low":435.5,"n":30,"basis":"ungraded","flags":["condition"],"eligible":false,"photo":"cDwAAeSwDmdrHhGh","offers":false,"first":1797287968239,"seen":1797288198162,"previousAsk":null,"salesAt":1797287962663},{"id":"820476246722","venue":"ebay","watch":"celebrini-nm","format":"FIXED_PRICE","ask":549,"shipping":12.99,"market":446.5,"low":435.5,"n":30,"basis":"ungraded","flags":["condition"],"eligible":false,"photo":"LDwAAeSwFhprHsw-","offers":false,"first":1797287968239,"seen":1797288198162,"previousAsk":null,"salesAt":1797287962663},{"id":"198632710934","venue":"ebay","watch":"celebrini-psa9","format":"FIXED_PRICE","ask":675,"shipping":12.27,"market":595.5,"low":595.5,"n":15,"basis":"sales","flags":[],"eligible":true,"photo":"onkAAeSw969qovDX","offers":true,"first":1797287968239,"seen":1797287968239,"previousAsk":null,"salesAt":1797287962663},{"id":"206724978028","venue":"ebay","watch":"celebrini-psa9","format":"FIXED_PRICE","ask":725,"shipping":9,"market":595.5,"low":595.5,"n":15,"basis":"sales","flags":[],"eligible":true,"photo":"utIAAeSwJoNrBb6U","offers":true,"first":1797287968239,"seen":1797287968239,"previousAsk":null,"salesAt":1797287962663},{"id":"206761775840","venue":"ebay","watch":"bedard-psa10","format":"FIXED_PRICE","ask":850,"shipping":13.99,"market":765.01,"low":735,"n":10,"basis":"sales","flags":[],"eligible":true,"photo":"LQAAAeSwI2FrGy~c","offers":true,"first":1797288198162,"seen":1797288198162,"previousAsk":null,"salesAt":1797287937229},{"id":"257844188571","venue":"ebay","watch":"bedard-psa10","format":"FIXED_PRICE","ask":899,"shipping":0,"market":765.01,"low":735,"n":10,"basis":"sales","flags":[],"eligible":true,"photo":"3DgAAeSwj9Nq8hYk","offers":false,"first":1797287941299,"seen":1797287941299,"previousAsk":null,"salesAt":1797287937229},{"id":"920230478601","venue":"ebay","watch":"matthews-psa10","format":"FIXED_PRICE","ask":1000,"shipping":49.99,"market":850.5,"low":829.75,"n":16,"basis":"sales","flags":[],"eligible":true,"photo":"EV0AAeSw1ixrF3T9","offers":true,"first":1797287939287,"seen":1797288198162,"previousAsk":null,"salesAt":1797287933153},{"id":"920225478233","venue":"ebay","watch":"matthews-psa10","format":"FIXED_PRICE","ask":1040,"shipping":18,"market":850.5,"low":829.75,"n":16,"basis":"sales","flags":[],"eligible":true,"photo":"-y0AAeSw711rFbkb","offers":true,"first":1797287939287,"seen":1797288198162,"previousAsk":null,"salesAt":1797287933153},{"id":"278421321991","venue":"ebay","watch":"makar-psa10","format":"FIXED_PRICE","ask":1140,"shipping":17.99,"market":835.6,"low":825,"n":4,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"PsIAAeSwU8xqvEmK","offers":true,"first":1797287970363,"seen":1797287970363,"previousAsk":null,"salesAt":1797287966560},{"id":"358856435451","venue":"ebay","watch":"makar-psa10","format":"FIXED_PRICE","ask":1200,"shipping":25,"market":835.6,"low":825,"n":4,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"AacAAeSw0ZZqaW8H","offers":true,"first":1797287970363,"seen":1797287970363,"previousAsk":null,"salesAt":1797287966560},{"id":"900168118718","venue":"ebay","watch":"mcdavid-nm","format":"FIXED_PRICE","ask":1250,"shipping":25,"market":1107.5,"low":1107.5,"n":23,"basis":"ungraded","flags":["condition"],"eligible":false,"photo":"IK8AAeSw~VprHt6p","offers":false,"first":1797288008008,"seen":1797288198162,"previousAsk":null,"salesAt":1797288001381},{"id":"267660730808","venue":"ebay","watch":"mcdavid-nm","format":"FIXED_PRICE","ask":2000,"shipping":9.16,"market":1107.5,"low":1107.5,"n":23,"basis":"ungraded","flags":["condition"],"eligible":false,"photo":"j-wAAeSwAaFp-ixK","offers":true,"first":1797288008008,"seen":1797288008008,"previousAsk":null,"salesAt":1797288001381},{"id":"137993860485","venue":"ebay","watch":"mcdavid-psa9","format":"FIXED_PRICE","ask":2175,"shipping":9.79,"market":1922,"low":1850,"n":7,"basis":"sales","flags":[],"eligible":true,"photo":"7cgAAeSwB9drGBA6","offers":false,"first":1797288008008,"seen":1797288198162,"previousAsk":null,"salesAt":1797288001381},{"id":"377610679636","venue":"ebay","watch":"mcdavid-psa9","format":"FIXED_PRICE","ask":2350,"shipping":35,"market":1922,"low":1850,"n":7,"basis":"sales","flags":[],"eligible":true,"photo":"KsEAAeSwDPdq5fx7","offers":true,"first":1797288008008,"seen":1797288008008,"previousAsk":null,"salesAt":1797288001381},{"id":"407400300199","venue":"ebay","watch":"celebrini-psa10","format":"FIXED_PRICE","ask":2945,"shipping":4.99,"market":2849,"low":2824.5,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"1b8AAeSwS8prDde9","offers":true,"first":1797287968239,"seen":1797287968239,"previousAsk":null,"salesAt":1797287962663},{"id":"287759205787","venue":"ebay","watch":"celebrini-psa10","format":"FIXED_PRICE","ask":3100,"shipping":50,"market":2849,"low":2824.5,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"mvYAAeSwjllq9JU6","offers":true,"first":1797287968239,"seen":1797287968239,"previousAsk":null,"salesAt":1797287962663},{"id":"960270215512","venue":"ebay","watch":"mcdavid-psa10","format":"FIXED_PRICE","ask":7000,"shipping":11.99,"market":5205.5,"low":5131.25,"n":12,"basis":"sales","flags":[],"eligible":true,"photo":"T8sAAeSw0m5rEdMW","offers":true,"first":1797288008008,"seen":1797288198162,"previousAsk":null,"salesAt":1797288001381},{"id":"800868736374","venue":"ebay","watch":"mcdavid-psa10","format":"FIXED_PRICE","ask":8000,"shipping":0,"market":5205.5,"low":5131.25,"n":12,"basis":"sales","flags":[],"eligible":true,"photo":"VVEAAeSw9S9q6Q-o","offers":false,"first":1797288008008,"seen":1797288008008,"previousAsk":null,"salesAt":1797288001381}],"total":1166,"stats":{"exactBooks":6,"filtered":937,"duplicates":80,"more":true,"sales":519,"scanned":1246,"matched":229,"priced":229}};
+const publishedScan={"schema":2,"mode":"provider","asOf":1797288198162,"families":["matthews","bedard","celebrini","mcdavid","makar","marner"],"items":[{"id":"820450831965","venue":"ebay","watch":"marner-nm","format":"FIXED_PRICE","ask":100,"shipping":10,"market":81,"low":69.5,"n":4,"basis":"ungraded","flags":["condition","sparse"],"eligible":false,"photo":"T3oAAeSwielrF0YA","offers":true,"first":1797288011419,"seen":1797288198162,"previousAsk":null,"salesAt":1797288005001},{"id":"168700229117","venue":"ebay","watch":"marner-nm","format":"FIXED_PRICE","ask":116.9,"shipping":3.89,"market":81,"low":69.5,"n":4,"basis":"ungraded","flags":["condition","sparse"],"eligible":false,"photo":"QLYAAeSwYD5qronL","offers":true,"first":1797288011419,"seen":1797288011419,"previousAsk":null,"salesAt":1797288005001},{"id":"860223521154","venue":"ebay","watch":"marner-psa9","format":"FIXED_PRICE","ask":157.99,"shipping":14.99,"market":142.5,"low":117.75,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"tAIAAeSwiTtq-Q50","offers":true,"first":1797288011419,"seen":1797288198162,"previousAsk":null,"salesAt":1797288005001},{"id":"198814467554","venue":"ebay","watch":"marner-psa9","format":"FIXED_PRICE","ask":189.99,"shipping":12.27,"market":142.5,"low":117.75,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"P0QAAeSwyJ5rAma9","offers":true,"first":1797288011419,"seen":1797288011419,"previousAsk":null,"salesAt":1797288005001},{"id":"287778637401","venue":"ebay","watch":"bedard-nm","format":"FIXED_PRICE","ask":260,"shipping":10,"market":223.43,"low":220.25,"n":14,"basis":"ungraded","flags":["condition"],"eligible":false,"photo":"tJUAAeSwZEVrEmnl","offers":true,"first":1797287941299,"seen":1797288198162,"previousAsk":null,"salesAt":1797287937229},{"id":"820366921405","venue":"ebay","watch":"bedard-nm","format":"FIXED_PRICE","ask":274.38,"shipping":9.99,"market":223.43,"low":220.25,"n":14,"basis":"ungraded","flags":["condition"],"eligible":false,"photo":"6kMAAeSwL~lq~NIC","offers":true,"first":1797287941299,"seen":1797287941299,"previousAsk":null,"salesAt":1797287937229},{"id":"366848037215","venue":"ebay","watch":"matthews-nm","format":"FIXED_PRICE","ask":300,"shipping":9.21,"market":255.01,"low":234.38,"n":16,"basis":"ungraded","flags":["condition"],"eligible":false,"photo":"lqYAAeSwFydrDIUh","offers":false,"first":1797287939287,"seen":1797287939287,"previousAsk":null,"salesAt":1797287933153},{"id":"137999620715","venue":"ebay","watch":"bedard-psa9","format":"FIXED_PRICE","ask":330,"shipping":12,"market":281.96,"low":260.52,"n":17,"basis":"sales","flags":[],"eligible":true,"photo":"yEUAAeSwJlNrG3g6","offers":true,"first":1797287941299,"seen":1797288198162,"previousAsk":null,"salesAt":1797287937229},{"id":"287781731859","venue":"ebay","watch":"bedard-psa9","format":"FIXED_PRICE","ask":325,"shipping":25,"market":281.96,"low":260.52,"n":17,"basis":"sales","flags":[],"eligible":true,"photo":"GqIAAeSws7trFECm","offers":true,"first":1797287941299,"seen":1797288198162,"previousAsk":null,"salesAt":1797287937229},{"id":"377725582286","venue":"ebay","watch":"makar-nm","format":"FIXED_PRICE","ask":365,"shipping":0,"market":345,"low":240,"n":5,"basis":"ungraded","flags":["condition","volatile","sparse"],"eligible":false,"photo":"1GcAAeSwqW5rHKrn","offers":false,"first":1797287970363,"seen":1797288198162,"previousAsk":null,"salesAt":1797287966560},{"id":"327137930619","venue":"ebay","watch":"marner-psa10","format":"FIXED_PRICE","ask":329.93,"shipping":45.62,"market":315,"low":285.5,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"ZSMAAeSwmc1p94N~","offers":false,"first":1797288011419,"seen":1797288011419,"previousAsk":null,"salesAt":1797288005001},{"id":"377719920459","venue":"ebay","watch":"matthews-nm","format":"FIXED_PRICE","ask":385,"shipping":9.99,"market":255.01,"low":234.38,"n":16,"basis":"ungraded","flags":["condition"],"eligible":false,"photo":"GLYAAeSwWTZrHf5h","offers":true,"first":1797287939287,"seen":1797288198162,"previousAsk":null,"salesAt":1797287933153},{"id":"398366759255","venue":"ebay","watch":"makar-psa9","format":"FIXED_PRICE","ask":382.5,"shipping":13,"market":420,"low":375,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"fNsAAeSwIK1qncob","offers":true,"first":1797287970363,"seen":1797287970363,"previousAsk":null,"salesAt":1797287966560},{"id":"336880446475","venue":"ebay","watch":"makar-nm","format":"FIXED_PRICE","ask":390,"shipping":13,"market":345,"low":240,"n":5,"basis":"ungraded","flags":["condition","volatile","sparse"],"eligible":false,"photo":"UEEAAeSw~75q8j5s","offers":false,"first":1797287970363,"seen":1797287970363,"previousAsk":null,"salesAt":1797287966560},{"id":"267844582479","venue":"ebay","watch":"marner-psa10","format":"FIXED_PRICE","ask":399.99,"shipping":3.49,"market":315,"low":285.5,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"33UAAeSwA9Fq-iTB","offers":true,"first":1797288011419,"seen":1797288011419,"previousAsk":null,"salesAt":1797288005001},{"id":"287778311845","venue":"ebay","watch":"makar-psa9","format":"FIXED_PRICE","ask":424.98,"shipping":10,"market":420,"low":375,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"9rUAAeSwKv9rEhub","offers":true,"first":1797287970363,"seen":1797288198162,"previousAsk":null,"salesAt":1797287966560},{"id":"198829947812","venue":"ebay","watch":"matthews-psa9","format":"FIXED_PRICE","ask":459.99,"shipping":13.75,"market":385.02,"low":375.01,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"NQkAAeSwGuhrCi9V","offers":true,"first":1797287939287,"seen":1797287939287,"previousAsk":null,"salesAt":1797287933153},{"id":"198815903080","venue":"ebay","watch":"matthews-psa9","format":"FIXED_PRICE","ask":479.99,"shipping":9.99,"market":385.02,"low":375.01,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"egIAAeSwj4prAx9L","offers":true,"first":1797287939287,"seen":1797287939287,"previousAsk":null,"salesAt":1797287933153},{"id":"227659620596","venue":"ebay","watch":"celebrini-nm","format":"FIXED_PRICE","ask":539.99,"shipping":9.1,"market":446.5,"low":435.5,"n":30,"basis":"ungraded","flags":["condition"],"eligible":false,"photo":"cDwAAeSwDmdrHhGh","offers":false,"first":1797287968239,"seen":1797288198162,"previousAsk":null,"salesAt":1797287962663},{"id":"820476246722","venue":"ebay","watch":"celebrini-nm","format":"FIXED_PRICE","ask":549,"shipping":12.99,"market":446.5,"low":435.5,"n":30,"basis":"ungraded","flags":["condition"],"eligible":false,"photo":"LDwAAeSwFhprHsw-","offers":false,"first":1797287968239,"seen":1797288198162,"previousAsk":null,"salesAt":1797287962663},{"id":"198632710934","venue":"ebay","watch":"celebrini-psa9","format":"FIXED_PRICE","ask":675,"shipping":12.27,"market":595.5,"low":595.5,"n":15,"basis":"sales","flags":[],"eligible":true,"photo":"onkAAeSw969qovDX","offers":true,"first":1797287968239,"seen":1797287968239,"previousAsk":null,"salesAt":1797287962663},{"id":"206724978028","venue":"ebay","watch":"celebrini-psa9","format":"FIXED_PRICE","ask":725,"shipping":9,"market":595.5,"low":595.5,"n":15,"basis":"sales","flags":[],"eligible":true,"photo":"utIAAeSwJoNrBb6U","offers":true,"first":1797287968239,"seen":1797287968239,"previousAsk":null,"salesAt":1797287962663},{"id":"206761775840","venue":"ebay","watch":"bedard-psa10","format":"FIXED_PRICE","ask":850,"shipping":13.99,"market":765.01,"low":735,"n":10,"basis":"sales","flags":[],"eligible":true,"photo":"LQAAAeSwI2FrGy~c","offers":true,"first":1797288198162,"seen":1797288198162,"previousAsk":null,"salesAt":1797287937229},{"id":"257844188571","venue":"ebay","watch":"bedard-psa10","format":"FIXED_PRICE","ask":899,"shipping":0,"market":765.01,"low":735,"n":10,"basis":"sales","flags":[],"eligible":true,"photo":"3DgAAeSwj9Nq8hYk","offers":false,"first":1797287941299,"seen":1797287941299,"previousAsk":null,"salesAt":1797287937229},{"id":"920230478601","venue":"ebay","watch":"matthews-psa10","format":"FIXED_PRICE","ask":1000,"shipping":49.99,"market":850.5,"low":829.75,"n":16,"basis":"sales","flags":[],"eligible":true,"photo":"EV0AAeSw1ixrF3T9","offers":true,"first":1797287939287,"seen":1797288198162,"previousAsk":null,"salesAt":1797287933153},{"id":"920225478233","venue":"ebay","watch":"matthews-psa10","format":"FIXED_PRICE","ask":1040,"shipping":18,"market":850.5,"low":829.75,"n":16,"basis":"sales","flags":[],"eligible":true,"photo":"-y0AAeSw711rFbkb","offers":true,"first":1797287939287,"seen":1797288198162,"previousAsk":null,"salesAt":1797287933153},{"id":"278421321991","venue":"ebay","watch":"makar-psa10","format":"FIXED_PRICE","ask":1140,"shipping":17.99,"market":835.6,"low":825,"n":4,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"PsIAAeSwU8xqvEmK","offers":true,"first":1797287970363,"seen":1797287970363,"previousAsk":null,"salesAt":1797287966560},{"id":"358856435451","venue":"ebay","watch":"makar-psa10","format":"FIXED_PRICE","ask":1200,"shipping":25,"market":835.6,"low":825,"n":4,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"AacAAeSw0ZZqaW8H","offers":true,"first":1797287970363,"seen":1797287970363,"previousAsk":null,"salesAt":1797287966560},{"id":"900168118718","venue":"ebay","watch":"mcdavid-nm","format":"FIXED_PRICE","ask":1250,"shipping":25,"market":1107.5,"low":1107.5,"n":23,"basis":"ungraded","flags":["condition"],"eligible":false,"photo":"IK8AAeSw~VprHt6p","offers":false,"first":1797288008008,"seen":1797288198162,"previousAsk":null,"salesAt":1797288001381},{"id":"267660730808","venue":"ebay","watch":"mcdavid-nm","format":"FIXED_PRICE","ask":2000,"shipping":9.16,"market":1107.5,"low":1107.5,"n":23,"basis":"ungraded","flags":["condition"],"eligible":false,"photo":"j-wAAeSwAaFp-ixK","offers":true,"first":1797288008008,"seen":1797288008008,"previousAsk":null,"salesAt":1797288001381},{"id":"137993860485","venue":"ebay","watch":"mcdavid-psa9","format":"FIXED_PRICE","ask":2175,"shipping":9.79,"market":1922,"low":1850,"n":7,"basis":"sales","flags":[],"eligible":true,"photo":"7cgAAeSwB9drGBA6","offers":false,"first":1797288008008,"seen":1797288198162,"previousAsk":null,"salesAt":1797288001381},{"id":"377610679636","venue":"ebay","watch":"mcdavid-psa9","format":"FIXED_PRICE","ask":2350,"shipping":35,"market":1922,"low":1850,"n":7,"basis":"sales","flags":[],"eligible":true,"photo":"KsEAAeSwDPdq5fx7","offers":true,"first":1797288008008,"seen":1797288008008,"previousAsk":null,"salesAt":1797288001381},{"id":"407400300199","venue":"ebay","watch":"celebrini-psa10","format":"FIXED_PRICE","ask":2945,"shipping":4.99,"market":2849,"low":2824.5,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"1b8AAeSwS8prDde9","offers":true,"first":1797287968239,"seen":1797287968239,"previousAsk":null,"salesAt":1797287962663},{"id":"287759205787","venue":"ebay","watch":"celebrini-psa10","format":"FIXED_PRICE","ask":3100,"shipping":50,"market":2849,"low":2824.5,"n":3,"basis":"thin","flags":["sparse"],"eligible":false,"photo":"mvYAAeSwjllq9JU6","offers":true,"first":1797287968239,"seen":1797287968239,"previousAsk":null,"salesAt":1797287962663},{"id":"960270215512","venue":"ebay","watch":"mcdavid-psa10","format":"FIXED_PRICE","ask":7000,"shipping":11.99,"market":5205.5,"low":5131.25,"n":12,"basis":"sales","flags":[],"eligible":true,"photo":"T8sAAeSw0m5rEdMW","offers":true,"first":1797288008008,"seen":1797288198162,"previousAsk":null,"salesAt":1797288001381},{"id":"800868736374","venue":"ebay","watch":"mcdavid-psa10","format":"FIXED_PRICE","ask":8000,"shipping":0,"market":5205.5,"low":5131.25,"n":12,"basis":"sales","flags":[],"eligible":true,"photo":"VVEAAeSw9S9q6Q-o","offers":false,"first":1797288008008,"seen":1797288008008,"previousAsk":null,"salesAt":1797288001381}],"total":1166,"references":[{"watch":"matthews-nm","basis":"ungraded","market":255.01,"low":234.38,"n":16,"salesAt":1797287933153},{"watch":"matthews-psa9","basis":"thin","market":385.02,"low":375.01,"n":3,"salesAt":1797287933153},{"watch":"matthews-psa10","basis":"sales","market":850.5,"low":829.75,"n":16,"salesAt":1797287933153},{"watch":"bedard-nm","basis":"ungraded","market":223.43,"low":220.25,"n":14,"salesAt":1797287937229},{"watch":"bedard-psa9","basis":"sales","market":281.96,"low":260.52,"n":17,"salesAt":1797287937229},{"watch":"bedard-psa10","basis":"sales","market":765.01,"low":735,"n":10,"salesAt":1797287937229},{"watch":"celebrini-nm","basis":"ungraded","market":446.5,"low":435.5,"n":30,"salesAt":1797287962663},{"watch":"celebrini-psa9","basis":"sales","market":595.5,"low":595.5,"n":15,"salesAt":1797287962663},{"watch":"celebrini-psa10","basis":"thin","market":2849,"low":2824.5,"n":3,"salesAt":1797287962663},{"watch":"mcdavid-nm","basis":"ungraded","market":1107.5,"low":1107.5,"n":23,"salesAt":1797288001381},{"watch":"mcdavid-psa9","basis":"sales","market":1922,"low":1850,"n":7,"salesAt":1797288001381},{"watch":"mcdavid-psa10","basis":"sales","market":5205.5,"low":5131.25,"n":12,"salesAt":1797288001381},{"watch":"makar-nm","basis":"ungraded","market":345,"low":240,"n":5,"salesAt":1797287966560},{"watch":"makar-psa9","basis":"thin","market":420,"low":375,"n":3,"salesAt":1797287966560},{"watch":"makar-psa10","basis":"thin","market":835.6,"low":825,"n":4,"salesAt":1797287966560},{"watch":"marner-nm","basis":"ungraded","market":81,"low":69.5,"n":4,"salesAt":1797288005001},{"watch":"marner-psa9","basis":"thin","market":142.5,"low":117.75,"n":3,"salesAt":1797288005001},{"watch":"marner-psa10","basis":"thin","market":315,"low":285.5,"n":3,"salesAt":1797288005001}],"stats":{"filtered":937,"duplicates":80,"more":true,"exactBooks":6,"scanned":1246,"sales":519,"matched":229,"priced":229}};
 const defaults={"minNet":30,"minRoiPct":20,"minDiscountPct":25,"budget":0,"shipping":12,"pickup":10,"extra":0,"rawHaircutPct":12,"slabHaircutPct":5,"reservePct":3,"postage":15,"packing":2,"feePct":13.25,"buyTaxPct":13,"buyerTaxPct":13,"feeTaxPct":13,"cashOffer":0,"cashTravel":0};
 // All public amounts are CAD dollars. Round each charge once, in cents.
 function cents(x) {
@@ -1245,7 +1299,7 @@ function checkBook(t,b,books) {
   return p
 }
 
-// Public samples are fictional practice amounts. No third-party price feed is bundled.
+// Practice values are only fallbacks. Scanned prices and references take precedence.
 const sampleAmounts = {
   matthews:[[150,325],[225,450],[450,900]],
   bedard:[[115,250],[145,300],[350,700]],
@@ -1363,6 +1417,16 @@ function readFeed(f){
     !Number.isInteger(f.total)||f.total<f.items.length||!Array.isArray(f.families)||!f.families.every(id=>watches.some(t=>t.family===id))) throw Error('Unrecognized inbox data.')
   if(!Number.isFinite(new Date(f.asOf).getTime())||new Set(f.families).size!==f.families.length) throw Error('Check scan identity and time.')
   if(f.mode==='provider'&&(!f.stats||['filtered','duplicates','exactBooks'].some(k=>!Number.isSafeInteger(f.stats[k])||f.stats[k]<0))) throw Error('Incomplete scan counts.')
+  const refs=new Set()
+  if(f.references!=null){
+    if(!Array.isArray(f.references)||f.references.length>f.families.length*3) throw Error('Unexpected price guide.')
+    for(const ref of f.references){
+      if(!ref||refs.has(ref.watch)||!watches.some(t=>t.id===ref.watch&&f.families.includes(t.family))||
+        !['sales','thin','ungraded'].includes(ref.basis)||!goodPrice(ref.market)||!goodPrice(ref.low)||ref.low>ref.market||
+        !Number.isSafeInteger(ref.n)||ref.n<(ref.basis==='sales'?5:3)||!pastTime(ref.salesAt,f.asOf)) throw Error('Invalid market reference.')
+      refs.add(ref.watch)
+    }
+  }
   const seen=new Set()
   for(const r of f.items){
     if(!r||typeof r.id!=='string'||!watches.some(t=>t.id===r.watch&&f.families.includes(t.family)) ||
@@ -1431,6 +1495,10 @@ function newOpportunity(before,next){
   const previouslyQualified=before?.ready||(before?.r.eligible&&before?.q?.pass&&before.flags.every(f=>f==='old'))
   return !previouslyQualified||next.q.landed<=before.q.landed*.95
 }
+function referenceFor(p,salesAt){
+  if(!p?.market||p.n<3) return {basis:'none',market:null,low:null,n:p?.n||0,salesAt}
+  return {basis:p.ready?'sales':p.pooled?'ungraded':'thin',market:p.market,low:p.low,n:p.n,salesAt}
+}
 function scoreListing(t,row,p,salesAt,now,previous){
   // Photo inspection found a two-player 451–500 checklist despite a clean #451 title.
   if(row.venue==='ebay'&&row.id==='137959633652') return null
@@ -1441,25 +1509,22 @@ function scoreListing(t,row,p,salesAt,now,previous){
   if(m.state==='reject'||(m.state!=='match'&&!m.canVerify)) return null
   const flags=[]
   if(m.state!=='match') flags.push('condition')
-  if(row.venue==='ebay'){
-    if(row.shippingToCA!==true||!(row.shipping===0||goodPrice(row.shipping))) flags.push('shipping')
-    if(!/^(canada|ca)$/i.test(row.location||'')) flags.push('imported')
-  }else if(row.pickupInToronto!==true||row.finalPrivatePrice!==true) flags.push('pickup')
+  if(row.shippingToCA!==true||!(row.shipping===0||goodPrice(row.shipping))) flags.push('shipping')
+  if(!/^(canada|ca)$/i.test(row.location||'')) flags.push('imported')
   if(row.sellerWarning) flags.push('seller')
   if(p?.used?.includes(row.venue+':'+row.id)) flags.push('repeat')
-  const basis=p?.ready?'sales':p?.pooled&&p.market&&p.n>=3?'ungraded':p?.market&&p.n>=3?'thin':'none'
   if(!p?.ready&&p?.issues?.some(v=>/spread|decline|low sale/i.test(v))) flags.push('volatile')
   if(!p?.ready&&(!p?.pooled||p.issues?.length||p.n<5)) flags.push('sparse')
   const ask=row.ask
   const old=previous?.watch===t.id?previous:null
-  return {watch:t.id,venue:row.venue,id:row.id,format:'FIXED_PRICE',photo:row.photo||null,offers:!!row.offers,ask,shipping:row.venue==='ebay'&&(row.shipping===0||goodPrice(row.shipping))?row.shipping:null,
-    first:Math.min(old?.first??now,now),seen:now,previousAsk:old && old.ask>ask?old.ask:old?.previousAsk??null,
-    basis,market:basis==='none'?null:p.market,low:basis==='none'?null:p.low,n:p?.n||0,salesAt,
+  return {watch:t.id,venue:row.venue,id:row.id,format:'FIXED_PRICE',photo:row.photo||null,offers:!!row.offers,ask,shipping:(row.shipping===0||goodPrice(row.shipping))?row.shipping:null,
+    first:Math.min(old?.first??now,now),seen:now,previousAsk:old&&old.ask>ask?old.ask:old?.ask===ask?old?.previousAsk??null:null,
+    ...referenceFor(p,salesAt),
     flags:[...new Set(flags)],eligible:p?.ready===true&&!flags.length}
 }
 function compileFeed({pages,previous,now=Date.now()}){
   const old=new Map((previous?.mode==='provider'?previous.items:[]).map(r=>[idFor(r),r]))
-  const seen=new Set(),items=[],families=[],stats={exactBooks:0,filtered:0,duplicates:0,more:false}
+  const seen=new Set(),items=[],families=[],references=[],stats={exactBooks:0,filtered:0,duplicates:0,more:false}
   for(const {family,book,active} of pages){
     const choices=watches.filter(t=>t.family===family)
     if(!choices.length||!book||!Array.isArray(active?.rows)) throw Error('Incomplete scan.')
@@ -1470,6 +1535,10 @@ function compileFeed({pages,previous,now=Date.now()}){
       const pooled=priceBook(t,book,now,{includeUngraded:true})
       return pooled.n>exact.n?pooled:exact
     })
+    for(const [i,quote] of books.entries()){
+      const ref=referenceFor(quote,Date.parse(book.asOf))
+      if(ref.market) references.push({watch:choices[i].id,...ref})
+    }
     stats.exactBooks+=books.filter(p=>p.ready).length
     stats.more ||= !!active.more
     const checkedAt=Math.min(now,Date.parse(active.asOf))-Math.max(0,active.cacheAge||0)*1000
@@ -1481,7 +1550,7 @@ function compileFeed({pages,previous,now=Date.now()}){
       else stats.filtered++
     }
   }
-  return readFeed({schema:2,mode:'provider',asOf:now,total:stats.filtered+seen.size,stats,families,items:items.slice(0,700)})
+  return readFeed({schema:2,mode:'provider',asOf:now,total:stats.filtered+seen.size,stats,families,references,items})
 }
 
 
@@ -1739,13 +1808,36 @@ function removeShare(){
 function clearLinked(){
   removeShare();resetTitle();options.cashOffer=0;options.cashTravel=0;exitRoute='ebay'
 }
+function presetDeal(t,costs){
+  const ref=t.kind==='hockey'?publishedPrice(t):null
+  if(ref){
+    const listing=marketFeed.items.find(r=>r.watch===t.id&&r.shipping!=null&&!r.flags.includes('imported'))
+    if(listing){
+      const lead=gradeLead(listing,marketFeed,costs)
+      return {...lead.deal,preset:lead,verdict:leadReview(lead)?'review':null}
+    }
+    return {...limitInputs(t,ref),options:{...costs},askExample:true,marketExample:false,verdict:'review'}
+  }
+  return {t,market:t.sampleMarket,ask:t.sampleAsk,route:'pickup',exit:'ebay',low:null,options:{...costs},
+    askExample:t.kind!=='own',marketExample:t.kind!=='own'}
+}
+function leadReview(x){
+  return x.flags.find(f=>['pool','condition','expired','imported','shipping','seller','sparse','volatile','low','repeat','old'].includes(f))
+}
+function loadListing(x,fromInbox=true){
+  const risk=leadReview(x)
+  loadDeal({...x.deal,verdict:risk?'review':null})
+  activeLead=x
+  activeLead.fromInbox=fromInbox
+  if(risk) titleCheck={state:'review',reason:feedReasons[risk].replace(/[.]$/,'')}
+  calc()
+}
 function choose(t,scroll=true){
-  clearLinked();activeLead=null
-  active=t;low=null;book=null
-  askExample=marketExample=t.kind!=='own'
-  $('ask').value=t.sampleAsk;$('market').value=t.sampleMarket
-  if(val('route')==='final') $('route').value='pickup'
-  syncBuy();syncSell();paintHeader();calc();closeSheet()
+  clearLinked()
+  const d=presetDeal(t,{...options,shipping:sessionSettings.shipping})
+  if(d.preset) loadListing(d.preset,false)
+  else loadDeal(d)
+  closeSheet()
   if(scroll) navigate('deal')
 }
 function loadDeal(d,fromLink=false){
@@ -1761,11 +1853,15 @@ function paintInfo(){
   text('verifyText',active.kind==='own'?'Review card details':'Check listing title')
   text('matchMark',titleCheck?({match:'Title matches',review:'Needs review',reject:'Conflict'})[titleCheck.state]:'')
   $('matchMark').className=titleCheck?.state||''
-  show('backToFeed',!!activeLead);show('shared',shared||!!linkedListing)
+  show('backToFeed',!!activeLead?.fromInbox);show('shared',shared||!!linkedListing)
   if(activeLead){
     html('shared',icon('timer',17)+'<span>'+'Listing from the '+etTime(activeLead.r.seen)+' scan'+'</span>'+external(activeLead.url,'Open listing'))
     text('askLabel',val('route')==='final'?'Checkout total':'Asking price');$('ask').setAttribute('aria-label',$('askLabel').textContent+' in CAD')
-    if(activeLead.r.basis==='ungraded'||activeLead.r.basis==='thin') html('sample',icon('info',15)+'<span>'+esc(activeLead.r.basis==='thin'?'Limited sales data. Confirm the value.':'Ungraded sales. Verify condition.')+'</span>')
+    if(!book&&low!=null&&Number(val('market'))===activeLead.r.market){
+      const r=activeLead.r
+      const note=!recentReference(r)?'older sales. Verify market value.':r.basis==='ungraded'?'raw sales. Verify condition.':r.basis==='thin'?'sales. Verify this limited sample.':'completed CAD sales.'
+      html('sample',icon('info',15)+'<span>'+r.n+' '+esc(note)+'</span>')
+    }
   }else if(shared||linkedListing) html('shared',icon('share',17)+'<span>'+(shared?'Shared calculation. Check the prices and costs.':'Listing attached to this deal.')+'</span>'+(linkedListing?external(linkedListing,'Open listing'):''))
 }
 function calc(){
@@ -1877,7 +1973,7 @@ function picker(kind='hockey',edit=false){
     if(fromSaved && pinned){closeSheet();openSaved(pinned);return}
     if(!fromSaved&&active.id===t.id&&kind!=='own'){closeSheet();return}
     if(fromSaved){
-      const d={t,market:t.sampleMarket,ask:t.sampleAsk,route:'pickup',exit:'ebay',options:{...sessionSettings},askExample:t.kind!=='own',marketExample:t.kind!=='own'}
+      const d=presetDeal(t,sessionSettings)
       try{calculateDeal(d);saveSnapshot(d);closeSheet();renderWatchlist()}catch(e){errorMsg(e)}
     }else if(page==='alerts'){choose(t,false);renderAlerts()}else choose(t)
   }
@@ -1928,7 +2024,7 @@ function salesSheet(){
     '<details id="salesDetails"  class="settingsGroup"><summary>Calculate from individual sales'+icon('arrow',16)+'</summary><p>Use at least five different sales in the last 30 days, across three dates or more, with one this week. Exclude hidden offers, lots and repeated sales of the same slab. '+external('https://www.ebay.ca/sh/research','eBay Product Research')+' may show accepted prices.</p>'+
     '<form class="stack" id="salesForm"><label>One sale per line (date, CAD price, sale ID)<textarea required id="soldRows" maxlength="60000" rows="5" placeholder="YYYY-MM-DD, 125.00, sale123">'+esc(lines)+'</textarea></label>'+
     '<label class="check"><input type="checkbox" id="attestSales" required>I checked the identity, condition and final CAD price of each sale.</label><button class="outline">Calculate from sales</button></form><button type="button" id="importSales" class="plain">'+icon('file',16)+'Load saved sales for this card</button><input type="file" id="saleFile" accept=".json,application/json" hidden></details>'+
-    '<small>Prices in the starter set are fictional examples. Card Radar has no live price feed.</small>')
+    '<small>Hockey estimates use completed CAD sales from the published scan. Prices marked as examples are for practice.</small>')
   if(book) click('exportSales',()=>downloadRecord('sales-'+(active.kind==='own'?'custom':active.id)+'.json',book))
   click('importSales',()=>$('saleFile').click())
   change('saleFile',async()=>{
@@ -2036,7 +2132,7 @@ function marketRows(d,routes){
     '</div>'
 }
 function exampleWarning(d){
-  return d.marketExample?'<div class="callout review">These limits use an example market value. Check current sales before saving an alert.</div>':''
+  return d.marketExample?'<div class="callout review">These limits use an example market value. Check current sales before saving an alert.</div>':d.verdict==='review'?'<div class="callout review">Check the grade, condition, current price and recent sales before using these limits.</div>':''
 }
 function findSheet(){
   if(!current) return
@@ -2048,11 +2144,12 @@ function findSheet(){
   click('lookupSales',salesSheet);click('toAlerts',()=>navigate('alerts'))
 }
 function aboutSheet(){
-  openSheet('How it works','<div class="steps"><div><h3>Pick one card</h3><p>Start with a hockey single or enter a custom card. Raw NM means ungraded and near mint. A graded card needs the same grading company and score.</p></div>'+
-    '<div><h3>Replace the example prices</h3><p>Enter the seller’s price. Use Check sales to see completed sales, then enter the typical selling price in CAD. Match the number, season, edition, grade and language. Use actual sale amounts, including accepted offers when known.</p></div>'+
+  openSheet('How it works','<div class="steps"><div><h3>Start with the inbox</h3><p>Under market shows fixed asking prices below the sales estimate. Check the estimated net after costs. Compare shows the least expensive copies for each grade. Search now opens price-filtered eBay Canada and Toronto pickup searches.</p></div>'+
+    '<div><h3>Check the printing</h3><p>Raw NM means ungraded and near mint. A graded card needs the same grading company and score. Compare the card number, season, set and finish against the photos.</p></div>'+
+    '<div><h3>Check the prices</h3><p>Enter the seller’s price. Use Check sales to see completed sales, then enter the typical selling price in CAD. Match the number, season, edition, grade and language. Use actual sale amounts, including accepted offers when known.</p></div>'+
     '<div><h3>Check the maximum offer</h3><p>Choose pickup or eBay. Include the trip or shipping. The maximum offer is the most you can pay the seller while meeting all your goals. For Final checkout, use the full amount you’ll pay.</p></div>'+
     '<div><h3>Find or share a deal</h3><p>Open matching listings, save a marketplace search or send the calculation to a friend. A green estimate means the arithmetic meets your goals. Inspect the photos and verify the actual costs before paying.</p></div></div>'+
-    '<p class="fine">Listing prices are from the most recent published scan. Calculations run in your browser. There is no live inventory, authentication, guarantee of resale or background alert service here. Your settings, watchlist and alert log use this browser’s storage. External services have their own terms and privacy policies.</p>')
+    '<p class="fine">Listing prices are from the most recent published scan. Calculations run in your browser. The inbox shows a saved scan. Confirm the listing is still available and inspect the card before buying. Your settings, watchlist and alert log use this browser’s storage. External services have their own terms and privacy policies.</p>')
 }
 function creditsSheet(){
   const photos=[
@@ -2064,7 +2161,7 @@ function creditsSheet(){
     ['Mitch Marner','Mitch_Marner_2020-01-09.jpg','Nickbarden','4.0']
   ]
   const attribution=photos.map(([name,file,by,license])=>'<li>'+external('https://commons.wikimedia.org/wiki/File:'+file,name)+' by '+by+' · '+(license==='0'?external('https://creativecommons.org/publicdomain/zero/1.0/','CC0 1.0'):external('https://creativecommons.org/licenses/by-sa/'+license+'/','CC BY-SA '+license))+'</li>').join('')
-  openSheet('Sources & credits','<h3>Pricing and fees</h3><p>The inbox uses eBay Canada results and completed sales via '+external('https://compsapi.com/','CompsAPI')+'. Listing thumbnails are served by eBay. Standalone calculator starter prices are fictional examples in CAD. Use '+external('https://www.ebay.ca/sh/research','eBay Product Research')+', '+external('https://www.sportscardspro.com/','SportsCardsPro')+' and '+external('https://tcgquery.com/','TCGQuery')+' to check sales. Confirm the currency. No third-party prices are republished here.</p><p>Verify your '+external('https://www.ebay.ca/help/selling/fees-credits-invoices/selling-fees?id=4822','eBay Canada seller fees')+' and '+external('https://www.ebay.ca/help/policies/member-behavior-policies/signature-confirmation-policy?id=5154','signature requirements')+'. Reserve rates and price reductions are adjustable estimates.</p>'+
+  openSheet('Sources & credits','<h3>Pricing and fees</h3><p>The inbox uses eBay Canada results and completed sales via '+external('https://compsapi.com/','CompsAPI')+'. Listing thumbnails are served by eBay. Hockey prices use the saved scan when available. Practice amounts are marked as examples. Use '+external('https://www.ebay.ca/sh/research','eBay Product Research')+', '+external('https://www.sportscardspro.com/','SportsCardsPro')+' and '+external('https://tcgquery.com/','TCGQuery')+' to check sales. Confirm the currency. The underlying sale records stay private.</p><p>Verify your '+external('https://www.ebay.ca/help/selling/fees-credits-invoices/selling-fees?id=4822','eBay Canada seller fees')+' and '+external('https://www.ebay.ca/help/policies/member-behavior-policies/signature-confirmation-policy?id=5154','signature requirements')+'. Reserve rates and price reductions are adjustable estimates.</p>'+
     '<h3>Player photographs</h3><p>These illustrative portraits from Wikimedia Commons are cropped and framed for this site. Each adaptation retains its original licence. They do not show the actual trading card.</p><ul class="sourceList">'+attribution+'</ul>'+
     '<h3>Type</h3><p>'+external('https://github.com/rsms/inter','Inter')+' and '+external('https://github.com/jpt/barlow','Barlow Condensed')+' are distributed under the '+external('https://openfontlicense.org/open-font-license-official-text/','SIL Open Font License')+'.</p><p class="fine">An independent tool for collectors. No affiliation with any league, player, team, grading company or marketplace.</p>')
 }
@@ -2122,6 +2219,7 @@ function renderWatchlist(){
   all('[data-notify]').forEach(b=>b.onclick=()=>{removeShare();loadDeal(saved[Number(b.dataset.notify)].d);navigate('alerts')})
 }
 function renderAlerts(){
+  noticeStatus()
   html('alertRecipe','<div class="line"><h2>Set up a search</h2><button class="minor" id="alertChange">Change card</button></div>'+badge(active))
   if(current){
     const routes=findRoutes(current)
@@ -2220,9 +2318,68 @@ async function importLog(){
   finally{$('logFile').value=''}
 }
 
+
+// Local, opt-in notifications for newly published results. Nothing is sent
+// to an alert server and the page never asks for permission on load.
+function noticesSupported(){
+  return location.protocol==='https:'&&window.isSecureContext&&'Notification' in window&&typeof Notification.requestPermission==='function'
+}
+function noticesEnabled(){
+  return noticesSupported()&&Notification.permission==='granted'&&readLocal('desktopAlerts',false)===true
+}
+function noticeStatus(note=''){
+  const supported=noticesSupported(), enabled=noticesEnabled()
+  show('notifyButton',supported)
+  pressed($('notifyButton'),enabled)
+  text('notifyButton',enabled?'Turn off alerts':'Enable alerts')
+  text('noticeState',note||(!supported?'Use the hosted site in a desktop browser that supports notifications.':
+    Notification.permission==='denied'?'Notifications are blocked in your browser settings.':
+    enabled?'On for this browser. Sleeping or closed tabs may miss updates.':'Off for this browser.'))
+}
+function prepareNotices(){
+  noticeStatus()
+  click('notifyButton',async()=>{
+    if(!noticesSupported()) return
+    if(noticesEnabled()){
+      writeLocal('desktopAlerts',false);noticeStatus();return
+    }
+    try{
+      const permission=await Notification.requestPermission()
+      if(permission!=='granted'){noticeStatus('No alerts enabled. Allow notifications in your browser to opt in.');return}
+      const ok=writeLocal('desktopAlerts',true)
+      noticeStatus(ok?'':'Allow browser storage to enable alerts on this device.')
+    }catch{noticeStatus('Browser notifications are unavailable. Use the saved searches below.')}
+  })
+}
+function notifyMatches(leads){
+  if(!noticesEnabled()) return
+  const sent=readLocal('noticePrices',{})
+  const delivered=(sent&&typeof sent==='object'&&!Array.isArray(sent))?sent:{}
+  for(const x of leads){
+    if(!x.ready||x.stale||x.replay||isHidden(x)||x.r.format!=='FIXED_PRICE') continue
+    const prev=delivered[x.key]
+    if(Number.isFinite(prev)&&x.q.landed>prev*.95) continue
+    try{
+      const n=new Notification(x.t.name+' · '+x.t.gradeName,{
+        body:plainCash(x.r.ask)+' asking · '+plainCash(x.q.landed)+' all-in · '+signed(x.q.profit)+' estimated net. Open to check the listing.',
+        tag:'card-radar-'+x.key,icon:new URL('assets/touch.png',location.href).href
+      })
+      n.onclick=()=>{window.focus();n.close();if(location.hash==='#item='+x.key)itemByHash();else location.hash='item='+x.key}
+      n.onerror=()=>{noticeStatus('Notification delivery failed. Check your browser settings.')}
+      delete delivered[x.key]
+      delivered[x.key]=x.q.landed
+      writeLocal('noticePrices',Object.fromEntries(Object.entries(delivered).slice(-500)))
+    }catch{
+      writeLocal('desktopAlerts',false)
+      noticeStatus('This browser cannot display desktop alerts. Use a saved search below.')
+      break
+    }
+  }
+}
+
 let marketFeed=readFeed(publishedScan)
 let inboxMode='focus', inboxCount=10, focusPlayer='', focusGrade='', focusOffers=false, focusStrong=false
-let activeLead=null, loadRunning=false, feedStart=0
+let activeLead=null, loadRunning=false, feedStart=0, limitGrade='psa10'
 const starred=new Set((()=>{const ids=readLocal('starred',[]);return Array.isArray(ids)?ids.filter(s=>typeof s==='string'):[]})())
 const hiddenPrices=new Map()
 for(const entry of [].concat(readLocal('passed',[])).slice(0,1500)){
@@ -2293,7 +2450,7 @@ function leadMarkup(x){
   const rawLabel=t.raw?(r.basis==='ungraded'?'Raw':t.gradeName):t.gradeName
   const delta=off==null?'':pct(Math.abs(off))+(off<0?' over':' below')
   const type='Buy now'
-  const cutoff='Max offer'
+  const cutoff=r.basis==='sales'?'Max offer':'Est. limit'
   const ship=r.shipping==null?'Shipping unknown':r.shipping===0?'Free shipping':'+ '+plainCash(r.shipping)+' shipping'
   const meta=r.offers?'Offers accepted':'Fixed price'
   const evidence=r.basis==='thin'?'Only '+r.n+' sales':r.n+(r.basis==='ungraded'?' raw sales':' sales')
@@ -2324,12 +2481,12 @@ function renderInbox(){
   const sure=sets.fixed.filter(x=>x.ready).length
   const matched=marketFeed.stats?.matched??marketFeed.items.length
   const message={
-    focus:sure?'Open the listing to confirm its condition and checkout total.':'These asking prices are below recent sales. Your offer limit includes shipping, tax and resale costs.',
+    focus:sure?'Confirm condition and the checkout total on eBay.':'A low asking price can still mean a loss. Your limit includes shipping, tax and resale costs.',
     fixed:'Lowest asks and below-market listings. Your maximum offer already accounts for fees, delivery and tax.',
     starred:'Saved listings on this browser. Your watchlist holds the cards you follow.',
     hidden:'Hidden on this device. A price drop of 5% or more brings a listing back.'
   }
-  const countBanner='<b>'+(sure?sure+(sure===1?' deal meets':' deals meet')+' your rules':sets.focus.length?'No deals clear your costs and targets':'No qualifying deals in this scan')+'</b>'
+  const countBanner='<b>'+(sure?sure+(sure===1?' deal meets':' deals meet')+' your rules':sets.focus.some(x=>x.stale&&x.q?.pass)?'Recheck the price before buying':sets.focus.length?'No deals meet all your rules':'No qualifying deals in this scan')+'</b>'
   if(!sets.focus.length) message.focus='Use Search now to check the latest listings, or compare fixed prices by player.'
   html('feedSummary',(inboxMode==='focus'?countBanner:'')+'<span>'+esc(message[inboxMode])+'</span>'+
     (inboxMode==='hidden'?'<button id="leaveHidden" class="minor">Back to under market</button>':''))
@@ -2364,10 +2521,12 @@ function renderInbox(){
   show('showHidden',allSets.hidden.length>0&&inboxMode!=='hidden')
   text('showHidden','Hidden listings ('+allSets.hidden.length+')')
   html('scanStats',statRow('Fixed prices screened',countText(marketFeed.total))+statRow('Matched singles',countText(matched))+statRow('Below market',allSets.focus.length)+statRow('Meet my rules',allSets.fixed.filter(x=>x.ready).length))
+  show('limitsCard',inboxMode==='focus')
+  if(inboxMode==='focus') renderLimits()
   const age=Math.max(0,Date.now()-marketFeed.asOf)
   text('scanNote',age>MAX_LIVE_AGE?'Saved scan. Check today’s price and delivery on eBay.':'Snapshot of eBay Canada. All prices are in CAD.')
   html('myRules',statRow('Minimum profit',plainCash(sessionSettings.minNet))+statRow('Minimum ROI',pct(sessionSettings.minRoiPct))+statRow('All-in discount',pct(sessionSettings.minDiscountPct))+(sessionSettings.budget?statRow('Budget',plainCash(sessionSettings.budget)):''))
-  html('scanPlayers',players.filter(p=>marketFeed.families.includes(p.id)).map(p=>'<button class="playerFilter" data-playerfilter="'+p.id+'" aria-pressed="'+(focusPlayer===p.id)+'"><span class="miniPic">'+art(p)+'</span><span>'+esc(p.name)+'</span><b>'+allSets.focus.filter(x=>x.t.family===p.id).length+'</b></button>').join(''))
+  html('scanPlayers',players.filter(p=>marketFeed.families.includes(p.id)).map(p=>'<button class="playerFilter" data-playerfilter="'+p.id+'" aria-pressed="'+(focusPlayer===p.id)+'"><span class="miniPic">'+art(p)+'</span><span>'+esc(p.name)+'</span><b>'+allSets.fixed.filter(x=>x.t.family===p.id).length+'</b></button>').join(''))
   all('[data-playerfilter]').forEach(b=>b.onclick=()=>{
     focusPlayer=focusPlayer===b.dataset.playerfilter?'':b.dataset.playerfilter;focusGrade='';focusOffers=false;focusStrong=false
     setMailMode(focusPlayer&&!allSets.focus.some(x=>x.t.family===focusPlayer)?'fixed':'focus');jump($('inbox'))
@@ -2387,6 +2546,7 @@ function inboxFilters(){
   click('clearFilter',()=>{clearInboxFilters();closeSheet()})
   submit('filterForm',()=>{
     focusPlayer=val('rowPlayer');focusGrade=val('rowGrade');focusOffers=$('offersOnly').checked;focusStrong=$('strongOnly').checked
+    if(focusGrade) limitGrade=focusGrade
     if(focusOffers)inboxMode='fixed'
     inboxCount=10;closeSheet();renderInbox()
   })
@@ -2412,7 +2572,7 @@ function leadSheet(x){
     external(x.url,'Open listing on eBay',x.ready?'mainButton':'outline')+
     '<div class="line"><button class="outline" id="useLead">Check the math</button><button class="plain" id="shareLead">'+icon('share',16)+'Share listing</button></div>'+
     '<button class="minor" id="findAnother">Search eBay and Toronto under my limit</button>'+
-    '<p class="fine">'+r.n+' comparable CAD sales in 30 days. '+saleDesc+' '+external(soldLink,'See sold listings')+'</p>'+disclaimer+
+    '<p class="fine">'+r.n+' comparable CAD sales in the 30 days to '+etTime(r.salesAt)+'. '+saleDesc+' '+external(soldLink,'See sold listings')+'</p>'+disclaimer+
     '<button class="plain" id="hideFromDetails">'+(isHidden(x)?'Restore this listing':'Hide this listing')+'</button>')
   click('findAnother',()=>searchMarkets(t))
   click('hideFromDetails',()=>{
@@ -2431,9 +2591,7 @@ function leadSheet(x){
     if(!x.deal)return
     feedStart=window.scrollY
     removeShare()
-    const risk=x.flags.find(f=>['pool','condition','expired','imported','shipping','seller','sparse','volatile','low','repeat','old'].includes(f))
-    loadDeal({...x.deal,verdict:risk?'review':null});activeLead=x
-    if(risk) titleCheck={state:'review',reason:feedReasons[risk].replace(/[.]$/,'')}
+    loadListing(x)
     navigate('deal');calc()
   })
 }
@@ -2463,10 +2621,11 @@ async function reloadInbox(user=false){
       marketFeed=fresh
       const newReady=currentLeads().filter(x=>newOpportunity(before.get(x.key),x)&&!isHidden(x))
       if(page==='inbox') renderInbox()
-      toast(newReady.length?newReady.length+' new fixed-price matches.':'A new scan is available.')
+      if(newReady.length) notifyMatches(newReady)
+      toast(newReady.length?newReady.length+(newReady.length===1?' new fixed-price match.':' new fixed-price matches.'):'A new scan is available.')
       if(newReady.length)document.title='('+newReady.length+') New matches · Card Radar'
     }else{
-      if(page==='inbox')renderInbox()
+      if(page==='inbox'&&!$('sheet').open)renderInbox()
       if(user)toast('Latest published scan · '+etTime(marketFeed.asOf))
     }
   }catch{if(user)toast('Could not refresh. Keeping the last successful scan.')}
@@ -2485,6 +2644,7 @@ function itemByHash(){
   else toast('Result no longer in this scan.')
 }
 function prepareInbox(){
+  prepareNotices()
   click('inboxRules',()=>{options={...sessionSettings};settingsSheet()})
   click('scanInfo',lastScanSheet);click('moreScan',lastScanSheet);click('shareApp',appSheet)
   click('liveSearch',()=>searchMarkets());click('refetch',()=>reloadInbox(true));click('filterButton',inboxFilters)
@@ -2493,8 +2653,8 @@ function prepareInbox(){
   click('moreRows',()=>{inboxCount+=12;renderInbox()})
   click('backToFeed',()=>{enterFeed();window.scrollTo(0,feedStart)})
   if(location.protocol!=='file:'){
-    setInterval(()=>{if(!document.hidden&&!$('sheet').open&&page==='inbox') reloadInbox()},60000)
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&page==='inbox') reloadInbox()})
+    setInterval(()=>{if(noticesEnabled()||(!document.hidden&&!$('sheet').open&&page==='inbox')) reloadInbox()},60000)
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(page==='inbox'||noticesEnabled())) reloadInbox()})
   }
 }
 
@@ -2503,7 +2663,7 @@ function prepareInbox(){
 function searchMarkets(selected){
   const pool=players.filter(p=>marketFeed.families.includes(p.id))
   const family=selected?.family||focusPlayer||(pool.some(p=>p.id==='bedard')?'bedard':pool[0].id)
-  const grade=selected?.key||focusGrade||'psa10'
+  const grade=selected?.key||focusGrade||limitGrade
   openSheet('Search now','<p>Open the latest listings on each marketplace with your price limit applied.</p>'+
     '<div class="marketChoices">'+selectBox('livePlayer','Player',pool.map(p=>[p.id,p.name]),family)+
     selectBox('liveGrade','Condition',[['nm','Raw'],['psa9','PSA 9'],['psa10','PSA 10']],grade)+'</div>'+
@@ -2511,13 +2671,12 @@ function searchMarkets(selected){
     '<p class="fine">Confirm the filters, exact card and delivery at checkout. Facebook requires a manual check for Toronto pickup. These links do not refresh the saved scan.</p>')
   function refreshLinks(){
     const t=watches.find(w=>w.family===val('livePlayer')&&w.key===val('liveGrade'))
-    const ref=marketFeed.items.find(r=>r.watch===t.id&&r.market)
-    const stamp=ref?.salesAt
-    const usable=ref&&Number.isFinite(stamp)&&Date.now()-stamp<MAX_SALES_AGE&&stamp<=Date.now()+60000
+    const ref=publishedPrice(t)
+    const usable=recentReference(ref)
     const urls=searches(t,null,null)
     let links=''
     if(usable){
-      const d={t,market:ref.market,low:ref.low,ask:ref.ask,exit:'ebay',route:'ebay',options:{...sessionSettings}}
+      const d=limitInputs(t,ref)
       const caution=ref.basis==='sales'?'':ref.basis==='ungraded'?'Raw condition varies. Inspect both sides.':'Limited sales. Verify the value before relying on this limit.'
       try{
         links='<div class="callout '+(caution?'review':'')+'"><b>'+t.season+' Young Guns #'+esc(t.number)+' · '+plainCash(ref.market)+'</b><br>'+ref.n+' CAD sales over 30 days. '+esc(caution)+'</div>'+marketRows(d,findRoutes(d))
@@ -2531,6 +2690,45 @@ function searchMarkets(selected){
     html('marketLinks',links+external(urls.sold,'Check recent sold listings','minor'))
   }
   change('livePlayer',refreshLinks);change('liveGrade',refreshLinks);refreshLinks()
+}
+
+function publishedPrice(t){
+  return marketFeed.references?.find(p=>p.watch===t.id)||marketFeed.items.find(r=>r.watch===t.id&&r.market)
+}
+function recentReference(p){
+  return !!p&&Number.isFinite(p.salesAt)&&Date.now()-p.salesAt<MAX_SALES_AGE&&p.salesAt<=Date.now()+60000
+}
+function limitInputs(t,p){
+  return {t,market:p.market,low:p.low,ask:p.market,exit:'ebay',route:'ebay',options:{...sessionSettings}}
+}
+function renderLimits(){
+  html('limitGrades',[['nm','Raw'],['psa9','PSA 9'],['psa10','PSA 10']].map(([key,label])=>
+    '<button data-limitgrade="'+key+'" aria-pressed="'+(key===limitGrade)+'">'+label+'</button>').join(''))
+  all('[data-limitgrade]').forEach(b=>b.onclick=()=>{
+    limitGrade=b.dataset.limitgrade;renderLimits()
+    $('limitGrades').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+  })
+  text('limitCopy','Choose a limit to open Buy It Now or Toronto pickup listings at that price or less.')
+  const available=watches.filter(t=>marketFeed.families.includes(t.family)&&t.key===limitGrade&&(!focusPlayer||t.family===focusPlayer))
+  const cell=(amount,href,t,where)=>{
+    if(amount==null||amount<1) return '<span class="noLimit">—</span>'
+    const label=t.name+' '+(t.raw?'raw':t.gradeName)+' · '+where+' up to '+cad(amount)
+    return '<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(label)+'" class="priceSearch"><span class="fullPrice">'+plainCash(amount)+'</span><span class="shortPrice">'+plainCash(Math.floor(amount))+'</span>'+icon('link',13)+'</a>'
+  }
+  const header='<div class="limitLine limitHeader"><span>Player</span><span>Market</span><span>eBay max</span><span>Pickup max</span></div>'
+  const content=available.map(t=>{
+    const p=publishedPrice(t)
+    let links=null
+    if(recentReference(p)){try{links=findRoutes(limitInputs(t,p))}catch{}}
+    const desc=!p?'No estimate':!recentReference(p)?'Refresh sales':p.n+(p.basis==='ungraded'?' raw sales':p.basis==='thin'?' sales · thin':' sales')
+    return '<div class="limitLine"><button class="limitPlayer" data-limit-id="'+t.id+'" aria-label="Search for '+esc(t.name)+'">'+
+      '<span class="miniPic">'+art(t)+'</span><span><b class="fullPrice">'+esc(t.name)+'</b><b class="shortPrice">'+esc(t.name.split(' ').at(-1))+'</b><small class="'+(p?.basis==='sales'&&recentReference(p)?'':'limited')+'">'+esc(desc)+'</small></span></button>'+
+      '<span class="refMarket">'+(p?'<span class="fullPrice">'+plainCash(p.market)+'</span><span class="shortPrice">'+plainCash(Math.round(p.market))+'</span>':'—')+'</span>'+
+      cell(links?.online.maxItem,links?.urls.ebay,t,'eBay')+cell(links?.local.maxItem==null?null:Math.floor(links.local.maxItem),links?.urls.facebook,t,'Marketplace pickup')+'</div>'
+  }).join('')
+  html('limitPrices',header+content)
+  all('[data-limit-id]').forEach(b=>b.onclick=()=>searchMarkets(watches.find(t=>t.id===b.dataset.limitId)))
+  text('limitFoot','Includes '+plainCash(sessionSettings.shipping)+' eBay shipping or '+plainCash(sessionSettings.pickup)+' for pickup. '+(limitGrade==='nm'?'Raw sales can include unknown condition. Check both sides.':'Verify limited sales before making an offer.')+' A dash means there’s no current limit.')
 }
 
 function initialize(){
@@ -2558,7 +2756,7 @@ function initialize(){
   click('reset',()=>{
     options={...sessionSettings};$('route').value='pickup'
     choose(active.kind==='own'?watches[0]:active,false)
-    $('explain').open=false;toast('Example prices and your default costs restored.')
+    $('explain').open=false;toast('Starting prices and your default costs restored.')
   })
   all('#exit button').forEach(b=>b.onclick=()=>{
     if(exitRoute===b.dataset.exit) return
@@ -2570,7 +2768,14 @@ function initialize(){
     el.addEventListener('input',()=>{
       removeShare()
       if(id==='market'){marketExample=false;low=null;book=null}
-      if(id==='ask') askExample=false
+      if(id==='ask'){
+        askExample=false
+        if(activeLead&&!activeLead.fromInbox){
+          resetTitle()
+          if(activeLead.r.basis!=='sales'&&low!=null) titleCheck={state:'review',reason:'Verify the exact grade and recent sales'}
+          activeLead=null
+        }
+      }
       calc()
     })
   }
