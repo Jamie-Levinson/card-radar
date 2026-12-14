@@ -1,0 +1,1835 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1013">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Check an NHL card's asking price, get a maximum offer in CAD and see what you could keep after the fees.">
+<meta property="og:title" content="Card Radar · Hockey card deal checker">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Check the price, see your profit after fees, and send the deal to a friend. Built for Canadian collectors.">
+<meta property="og:image" content="https://jamie-levinson.github.io/card-radar/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Card Radar hockey deal checker featuring Auston Matthews. Photo by Quintin Soloviev, CC BY-SA 4.0.">
+<link rel="apple-touch-icon" href="assets/touch.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<title>Card Radar · Hockey card deal checker</title>
+<style>@font-face{font-family:Inter;src:url(assets/type/inter.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Barlow;src:url(assets/type/barlow.woff2) format("woff2");font-style:italic;font-weight:800;font-display:swap}
+:root{
+ color-scheme:dark;--bg:#0e1013;--panel:#191c21;--panel2:#22262d;--field:#101317;--edge:#30343b;--line:#30343b;--text:#f5f6f8;--muted:#acb2bd;--dim:#949ca9;
+ --lime:#c1fb69;--sky:#a9cdff;--pink:#ff907e;--amber:#ffd38a;--radius:20px;--gap:22px;--space:28px;
+ font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:100%;background:var(--bg);color:var(--text);font-synthesis:none;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p,figure,ul,ol,dl,dd{margin:0}
+body{line-height:1.48;letter-spacing:-.018em;min-height:100vh;overflow-x:clip}
+img{display:block}a{color:var(--sky);text-decoration-thickness:1px;text-underline-offset:.18em}
+button,select,input,textarea{font:inherit;letter-spacing:inherit;color:inherit}
+button,a,summary,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,summary{cursor:pointer}button{background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:.89rem;font-weight:600;line-height:1.3;text-align:inherit;transition:background .16s,color .16s,border-color .16s,transform .16s}
+button:not(:disabled):active,a.btn:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+button svg,span[data-ico]{flex:none;display:inline-flex;vertical-align:middle}
+button>span[data-ico]:empty{min-width:15px}
+[hidden]{display:none!important}::selection{background:var(--lime);color:#13180c}
+.skip{position:fixed;top:-200px;left:12px;z-index:20}.skip:focus{top:14px;background:var(--panel);padding:10px}
+.shell{width:min(1152px,calc(100% - 96px));margin-inline:auto}
+header{border-bottom:1px solid #282b30;background:#101215}
+header .top,nav,.end,.locale,.line,.actions,.pageHeader,.brand,.switch,.cta,.seg,.subline,.sheetHead,.tileTitle,.posterActions{display:flex;align-items:center}
+.top{height:74px;gap:60px}.logo{height:40px}
+.brand{font-weight:820;font-size:1.47rem;letter-spacing:-.059em;gap:5px;white-space:nowrap;margin-left:-5px}
+.brand img{width:42px;height:42px}.brand>span span{font-weight:610}
+nav{align-self:stretch;gap:35px}
+nav button{height:100%;position:relative;white-space:nowrap;color:var(--muted);font-size:.925rem;font-weight:550;gap:8px}
+nav button[aria-current=page],nav button:hover{color:var(--text)}
+nav button[aria-current=page]::after{position:absolute;content:"";height:3px;bottom:-1px;left:0;right:0;background:var(--lime);border-radius:2px}
+nav button[aria-current=page] svg{color:var(--lime)}
+#savedCount{background:#31363b;border-radius:6px;color:white;font-size:.76rem;min-width:20px;padding:2px 5px;text-align:center}
+.end{margin-left:auto;gap:16px}.locale{font-size:.86rem;color:#d1d5db;gap:8px;font-weight:540;border-right:1px solid #35393e;padding-right:21px;height:22px}
+.dot{width:3px;height:3px;background:#888e98;border-radius:50%}
+.circle,.save{width:40px;height:40px;border-radius:11px;display:inline-flex;padding:0;flex:none}
+.circle{color:#d1d6de}.circle:hover,.plain:hover,.inlineBtn:hover{color:var(--text)}.circle:hover{background:var(--panel2)}
+.mobile{display:none}
+.pageHeader,.line,.posterActions,.sheetHead{justify-content:space-between;gap:12px}
+.pageHeader{margin:32px 0 22px}
+h1{font-size:clamp(1.875rem,3vw,2.375rem);font-weight:720;line-height:1.18;letter-spacing:-.056em}
+h2{font-size:1.25rem;font-weight:675;line-height:1.32;letter-spacing:-.035em}
+h3{font-size:1.05rem;line-height:1.35;font-weight:650;letter-spacing:-.02em}b,strong{font-weight:660}
+.actions{gap:20px}.plain,.inlineBtn,.minor{color:var(--muted);font-weight:550;min-height:34px;font-size:.875rem}
+.minor{color:var(--lime);font-size:.81rem;min-height:auto;white-space:nowrap}
+.minor:hover,a:hover{color:white}
+.mainButton,.outline,.glass{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:.9rem;line-height:1.25;font-weight:620;border-radius:11px;min-height:42px;padding:0 16px;white-space:nowrap;text-decoration:none}
+.outline{background:#1b1e23;border:1px solid #383d44;color:#f1f3f6}
+.outline:hover{background:#272c32;border-color:#555c65}
+.mainButton{background:var(--lime);color:#17210c;font-weight:700;border:1px solid var(--lime)}
+.mainButton:hover{background:#d3ff96;color:#0f1708}
+.workspace,.twoCol{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);align-items:stretch;gap:var(--gap)}
+.panel{border-radius:var(--radius);background:var(--panel);border:1px solid var(--edge);min-width:0}
+.entry{overflow:hidden;position:relative;isolation:isolate;display:flex;flex-direction:column}
+.poster{position:relative;isolation:isolate;min-height:226px;display:flex;justify-content:space-between;flex-direction:column;padding:20px var(--space) 22px;gap:19px;overflow:hidden;flex:1;container-type:inline-size}
+#picture,.art,.hatch,.blade,.art:after,.art:before{position:absolute;inset:0;display:block;pointer-events:none}
+#picture{z-index:-1}.art{isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#0a1022 1%,var(--darkteam) 55%,var(--team) 105%)}
+.hatch{background:radial-gradient(circle at center,#edf7ff5c .75px,transparent 1px) 0 0 / 4px 4px;mask-image:linear-gradient(110deg,transparent 0%,#0000 26%,black 73%,#0001 100%);opacity:.82}
+.blade{background:linear-gradient(124deg,transparent 0% 29%,#f2f6ff0d 29% 33%,transparent 33% 42%,#08183e30 42% 43%,transparent 43% 49%,#d8f1ff2b 49% 50%,transparent 50% 51%,#d8f1ff29 51% 58%,#00122a3b 58% 64%,transparent 64% 79%,#03071d4a 79% 85%,transparent 85% 86%,#04163d66 86% 88%,transparent 88%),radial-gradient(ellipse at 74% 90%,#d8f5ff66,transparent 60%)}
+.num{font-family:Barlow,sans-serif;font-style:italic;font-weight:800;font-size:16.6rem;line-height:.88;letter-spacing:-.035em;color:transparent;-webkit-text-stroke:1.3px #d9f4ff64;position:absolute;right:4%;bottom:1%;opacity:.94;transform:skewX(-8deg)}
+.art img{position:absolute;width:56%;height:auto;right:3%;top:0;user-select:none}
+.art.matthews img{width:55%;right:2%;top:-1%}.art.bedard img{width:46%;right:5%;top:-2%}
+.art.celebrini img{width:50%;right:1%;top:-40%}.art.mcdavid img{width:49%;right:0%;top:-2%}
+.art.makar img{width:49%;right:1%;top:1%}.art.marner img{width:45%;right:2%;top:-9%}
+.art::before{content:"";background:linear-gradient(118deg,#0b101aba 1%,#0c132f2e 40%,transparent 67%);z-index:1}
+.art::after{content:"";background:linear-gradient(0deg,#091329b3 0%,transparent 38%),linear-gradient(88deg,#080f1a7a 10%,transparent 65%);z-index:1}
+.art .token{width:38%;height:85%;position:absolute;display:grid;place-items:center;right:6%;top:10%;color:#fff6ca;filter:drop-shadow(2px 7px 0 #0003);transform:rotate(-5deg)}
+.art .token svg{height:96%;width:90%}
+.glass{border:1px solid #fff4;background:#0b121fc9;border-radius:10px;min-height:35px;font-size:.83rem;padding:0 11px;gap:7px;color:white;backdrop-filter:blur(10px)}
+.glass.save{padding:0;min-height:36px;width:36px;height:36px;border-radius:50%;margin-right:-7px}
+.save[aria-pressed=true] svg,.marked svg{color:var(--lime);fill:currentColor}
+.glass:hover{background:#111928}
+.identity{color:white;text-shadow:0 1px 12px #07122b36;position:relative;padding-right:29%}
+#playerName{font:italic 800 3.6rem/.88 Barlow,Impact,sans-serif;letter-spacing:-.025em;text-transform:uppercase;margin:0 0 13px -1px;overflow-wrap:anywhere;display:flex;flex-direction:column}
+#playerName b{font-weight:800;line-height:.96;font-size:.62em;letter-spacing:.012em}
+#playerName.single{font-size:clamp(1.9rem,9cqw,3rem);max-width:90%;line-height:.99}
+.setLine{font-size:.905rem;line-height:1.38;font-weight:530;overflow-wrap:anywhere}
+.setLine:last-child{color:#e2eafe;font-size:.86rem}
+.controls{padding:22px var(--space) 15px;display:grid;gap:18px}
+.label,label,.bigLabel{display:block;font-size:.9rem;line-height:1.35;font-weight:540;color:#d9dde4}
+.switch{background:#101318;padding:4px;border:1px solid #2c3036;border-radius:12px;gap:3px}
+.switch button{flex:1;min-height:32px;white-space:nowrap;padding:6px 15px;border-radius:8px;color:var(--muted);font-size:.85rem;font-weight:560}
+.switch button:hover{color:white}.switch button[aria-pressed=true]{background:#30363e;box-shadow:inset 0 0 0 1px #ffffff0d,0 2px 6px #0003;color:#fff}
+#grade button[aria-pressed=true]{background:#2a3521;color:var(--lime);box-shadow:inset 0 0 0 1px #b9ee6433}
+.pair,.buyGrid,.triple{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end}
+.triple{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.buyGrid{grid-template-columns:1fr 1fr}
+.prices .line{gap:4px}
+.currency,.select,input:not([type=checkbox]):not(.currency input),textarea{margin-top:8px;background:var(--field);color:var(--text);border-radius:11px;border:1px solid #373c45;min-width:0;width:100%;font-size:1rem;box-shadow:0 1px 2px #0002 inset}
+input:not([type=checkbox]):not(.currency input),textarea{padding:12px 13px}
+.currency,.select{display:flex;align-items:center;position:relative}
+.select select{appearance:none;background:transparent;border:0;font-size:.96rem;font-weight:535;padding:12px 35px 12px 14px;height:46px;width:100%;min-width:0;cursor:pointer;text-overflow:ellipsis}
+.select [data-ico]{position:absolute;right:14px;pointer-events:none;color:var(--muted)}
+select option{background:#15191e;color:white}
+.currency{gap:3px;height:60px;font-size:1.625rem;color:var(--muted);padding-inline:14px 9px;font-weight:550;letter-spacing:-.035em}
+.currency input{width:100%;min-width:0;height:100%;border:0;background:transparent;font-weight:650;letter-spacing:inherit;color:var(--text);padding:0}
+.currency:focus-within,.select:focus-within,input:not([type=checkbox]):not(.currency input):focus,textarea:focus{border-color:var(--lime);outline:none;box-shadow:0 0 0 3px #bbef6e12}
+.currency input:focus,.select select:focus{outline:none}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none}input[type=number]{appearance:textfield;-moz-appearance:textfield}
+.currency.small{height:48px;font-size:1.04rem;letter-spacing:-.01em;padding-inline:14px}.currency.small input{font-weight:540}
+small,.subline,.muted,.fine{font-size:.84rem;color:var(--muted);line-height:1.45;font-weight:445}
+.subline{margin-top:-8px;font-size:.81rem;gap:7px;min-height:19px}.subline svg{flex:none}
+.verifyLine{margin-top:-1px;border-top:1px solid var(--line);padding-top:11px}
+#verify{color:#d3d8e0}
+#verify:hover{color:var(--lime)}
+#matchMark{font-size:.8rem;font-weight:590}
+.exitRow #exit{min-width:213px}.exitRow #exit button{padding-inline:12px}
+.exitRow{margin-top:2px}
+.output{padding:var(--space);display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+#calcView{height:100%;display:flex;flex-direction:column}
+.bigLabel{font-size:1rem;color:#d7dce4;letter-spacing:-.02em}
+.output,.save{--signal:var(--lime)}.output.closeCall{--signal:var(--amber)}.output.loss{--signal:var(--pink)}
+#pill,.tag{display:inline-flex;align-items:center;gap:5px;font-size:.81rem;font-weight:570;border-radius:999px;padding:5px 11px;background:color-mix(in srgb,var(--signal) 10%,transparent);color:var(--signal);white-space:nowrap}
+.heroNumber{display:flex;align-items:baseline;gap:16px;margin-top:10px;flex-wrap:wrap;row-gap:0}
+.heroNumber strong{font-size:clamp(2.75rem,4.55vw,3.875rem);font-weight:670;line-height:1.12;letter-spacing:-.061em;color:var(--signal)}
+.heroNumber span{font-size:1.03rem;font-weight:590;color:var(--signal)}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:23px}
+.metrics>div{display:grid;justify-content:start;gap:5px}
+.metrics .muted{font-weight:510;font-size:.875rem}
+.metrics b{font-size:1.38rem;letter-spacing:-.043em;line-height:1.13;overflow-wrap:anywhere}
+.metrics>div+div{border-left:1px solid #343942;padding-left:clamp(12px,1.8vw,26px)}
+.plot{margin:24px 0 0}
+.gauge{height:8px;background:#343942;border-radius:5px;position:relative;margin:0 0 11px}
+#fill{position:absolute;background:var(--signal);height:100%;left:0;border-radius:6px;transition:width .18s ease}
+#tick{position:absolute;width:3px;height:16px;top:-4px;box-shadow:0 0 0 2px var(--panel);border-radius:6px;background:#f2f5f9}
+.plotCaption{font-size:.85rem;line-height:1.45;color:var(--muted)}.plotCaption b{font-weight:600;color:white}
+.seam{border-top:1px solid var(--line);margin:23px 0 17px}
+.heading h2{font-size:1.09rem}.heading .plain{font-size:.84rem}.heading{margin-bottom:10px}
+.moneyRow{font-size:.94rem;color:#bec4ce;display:flex;align-items:baseline;gap:10px;justify-content:space-between;line-height:1.55}
+.moneyRow b{font-size:.95rem;color:var(--text);font-weight:530;text-align:right}
+#breakdown{display:grid;gap:10px}
+#breakdown .moneyRow:last-child{border-top:1px solid #32373f;padding-top:12px;margin-top:3px;font-weight:620;color:var(--text)}
+#breakdown .moneyRow:last-child b{font-weight:650;color:var(--signal)}
+.details{margin:13px 0 19px}
+details summary{list-style:none;display:flex;align-items:center;gap:7px;font-size:.89rem;font-weight:590;color:#d2d8e0}
+details summary::-webkit-details-marker{display:none}
+details[open]>summary [data-ico=arrow]{transform:rotate(180deg)}
+.details summary{font-size:.85rem;color:var(--muted);font-weight:500}
+.details summary:hover{color:var(--text)}
+.details p,.description{font-size:.875rem;line-height:1.55;color:var(--muted);margin-top:10px}
+.cta{gap:12px;margin-top:auto}.cta .mainButton,.cta .outline{min-height:50px;font-size:.95rem;border-radius:12px}
+.cta .mainButton{flex:1.2}.cta .outline{background:#23272d;flex:1}
+.cta .outline:hover{background:#2b3038}
+#invalid{display:grid;place-content:center;gap:12px;text-align:center;min-height:200px;flex:1;color:var(--muted)}
+#invalid h2{color:white}
+.discover{margin-top:31px}.discover h2,.subHeader h2{font-size:1.4rem;font-weight:675;letter-spacing:-.045em}
+.shelf{margin-top:17px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.tile{border-radius:15px;display:block;min-width:0;overflow:hidden;text-align:left;border:1px solid var(--edge);background:var(--panel);transition:transform .2s}
+.tile:hover{transform:translateY(-3px);border-color:#59616e}
+.tilePic{display:block;position:relative;aspect-ratio:1.85;isolation:isolate;overflow:hidden}
+.tilePic .num{font-size:7rem;left:4%;right:auto;bottom:-7%;-webkit-text-stroke:1px #ffffff70}
+.tilePic .art::after{background:linear-gradient(0deg,#101420aa,transparent 25%)}
+.tilePic .art img{width:65%;right:1%}.tilePic .art.celebrini img{top:-42%}.tilePic .art.marner img{top:-9%}
+.tileBody{display:block;padding:13px 14px 14px;line-height:1.35}
+.tileBody b{font-size:.965rem;display:block;letter-spacing:-.025em}.tileBody small{display:block;margin-top:4px;font-size:.79rem}
+footer{margin-top:46px;padding:24px 0 32px;border-top:1px solid #282b30;color:var(--dim);font-size:.83rem;gap:18px;display:flex;align-items:center;justify-content:space-between}
+footer span{padding:0 4px}footer button{font-size:.83rem;color:var(--muted);font-weight:470}footer button:hover{color:white}footer button+button{margin-left:22px}
+#mobileSummary{display:none}
+
+/* Secondary pages */
+:root{--signal:var(--lime)}
+body:has(dialog[open]){overflow:hidden}
+body.modal{overflow:hidden}
+output,.inset,.badge,.linkRow,.savedTile,.logRow,.sheetHead,.miniPic{min-width:0}
+#result{scroll-margin-top:16px}
+#poster{flex:0 0 auto;min-height:262px}
+.entry{align-self:start;width:100%}
+#explainBody p{line-height:1.58}
+.gradeRow,.exitRow{flex-wrap:wrap}
+#grade{min-width:0}
+#customEdit{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.verified,.match,.pos{color:var(--lime)}
+.review,.warn{color:var(--amber)}
+.reject,.danger{color:var(--pink)}
+.notice,.callout{display:flex;align-items:center;gap:10px;border-radius:12px;font-size:.89rem;font-weight:490;line-height:1.5;padding:13px 16px;border:1px solid #365475;background:#18273c;color:#c2dcff}
+.notice{margin:0 0 18px}.notice a{margin-left:auto;font-weight:600;white-space:nowrap}
+.notice svg{flex:none}
+.callout{display:block;border-width:0;background:#101317}
+.callout.review{background:#332a1b;color:#ffda9f}.callout.match{background:#23351b;color:#c4ef95}.callout.reject{background:#392323;color:#ffaca0}
+.callout p{margin-top:5px}
+.lede{font-size:.98rem;color:var(--muted);max-width:700px;margin:-5px 0 25px}
+.inset{padding:var(--space);display:flex;flex-direction:column;gap:19px;align-self:start}
+.inset p,dialog p,.empty p{color:var(--muted);font-size:.94rem;line-height:1.58}
+.inset p.fine,dialog p.fine{font-size:.85rem}
+.guide{gap:14px}
+.guide details{border-top:1px solid var(--line);padding:14px 0 0}
+.guide summary,.settingsGroup summary{min-height:32px;justify-content:space-between;gap:8px;font-size:.97rem}
+.guide details p{margin:8px 0 2px}
+.subHeader{margin:35px 0 16px}
+.badge,.playerRow,.linkRow,.logRow{display:flex;align-items:center;gap:14px}
+.badge>span:last-child,.linkRow>span,.rowName{display:block;min-width:0;flex:1}
+.badge b,.linkRow b,.playerRow b,.savedInfo b{display:block;font-size:1rem;color:white;font-weight:630;line-height:1.4;overflow-wrap:anywhere}
+.badge small,.linkRow small,.playerRow small,.logRow small,.savedInfo small{display:block;margin-top:3px;overflow-wrap:anywhere}
+.miniPic{display:block;flex:none;width:64px;height:59px;position:relative;isolation:isolate;border-radius:10px;overflow:hidden}
+.miniPic .num{display:none}
+.miniPic .art img{width:102%;right:4%;top:0}
+.miniPic .art.matthews img,.miniPic .art.mcdavid img{right:8%}
+.miniPic .art.marner img{width:84%;right:13%;top:-6%}
+.miniPic .art.bedard img{width:91%;right:1%}
+.miniPic .art.celebrini img{top:-38%;right:8%}
+.miniPic .art .token{width:78%;right:10%}
+.miniPic .art .token svg{width:100%;height:100%}
+.linkGroup{display:grid;gap:10px;min-width:0}
+.linkRow{padding:16px;border-radius:13px;background:#111419;border:1px solid #383d45;text-decoration:none;color:var(--lime);text-align:left}
+.linkRow b{font-size:.95rem;font-weight:600}.linkRow>svg{flex:none}.linkRow>svg:last-child{color:var(--muted)}
+.linkRow:hover{background:#1e2522;border-color:#788c66;color:var(--lime)}
+.linkRow.unavailable{pointer-events:none;color:var(--dim)}
+.linkRow.unavailable b{color:var(--muted)}
+.logList{gap:10px}
+.logRow{display:grid;grid-template-columns:1.15fr 1fr 40px;border-top:1px solid var(--line);padding-top:12px;font-size:.94rem}
+.logRow span{overflow-wrap:anywhere}
+.empty{padding:72px 20px;display:flex;align-items:center;flex-direction:column;text-align:center;gap:16px}
+.empty>.ico{color:var(--lime)}
+.empty>p{max-width:415px}
+.empty .mainButton,.empty .outline{margin-top:5px;min-height:48px}
+.smallEmpty{padding:37px 20px;gap:10px}
+.savedGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.savedTile{overflow:hidden;position:relative}
+.savedTile .save{position:absolute;top:14px;right:20px}
+.savedPreview{display:block;width:100%;text-align:left}
+.savedPreview:hover b{color:var(--lime)}
+.savedPreview .tilePic{aspect-ratio:2.25}
+.savedPreview .tilePic .num{font-size:9rem}
+.savedPreview .tilePic .art img{width:55%;right:7%}
+.savedPreview .tilePic .art.celebrini img{top:-41%}
+.savedInfo,.savedMoney,.savedActions{padding:18px 20px;display:block;overflow-wrap:anywhere}
+.savedInfo b{font-size:1.17rem}.savedInfo small{min-height:40px}
+.savedMoney{display:grid;gap:7px;border-top:1px solid var(--line)}
+.savedMoney .fine{margin-top:4px}
+.savedActions{padding-top:0;display:grid;gap:9px}
+.savedActions button{padding:0 10px}
+/* Dialogs */
+dialog{color:var(--text);background:var(--panel);border:1px solid #394049;border-radius:22px;box-shadow:0 35px 130px #0008;max-width:calc(100vw - 32px);width:500px;max-height:calc(100dvh - 80px);padding:0;overscroll-behavior:contain;scrollbar-color:#464b52 transparent;scrollbar-width:thin}
+dialog::backdrop{background:#040609bb;backdrop-filter:blur(6px)}
+dialog[open]{animation:appear .16s ease}
+@keyframes appear{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.sheetHead{position:sticky;top:0;z-index:2;padding:20px 21px 16px 26px;background:var(--panel)}
+.sheetHead h2{font-size:1.42rem;letter-spacing:-.042em}
+.sheetHead .circle{background:#292e35;border-radius:50%;height:34px;width:34px}
+.sheetHead .circle:hover{background:#373e47}
+#sheetBody,.stack,.steps{display:flex;flex-direction:column;gap:18px}
+#sheetBody{padding:3px 26px 26px}
+#sheetBody>*{min-width:0}
+#sheetBody p:empty,#checkResult:empty{display:none}
+#sheetBody label{font-size:.88rem}
+#sheetBody .mainButton,#sheetBody .outline{min-height:46px}
+#sheetBody h3+p{margin-top:-10px}
+#sheetBody .callout h3+p{margin-top:4px}
+#sheetBody .steps h3+p{margin-top:5px}
+#sheetBody label small{font-size:.84rem}
+#sheetBody textarea{display:block;resize:vertical;line-height:1.5}
+#sheetBody>small{margin-top:-6px}
+#sheetBody .badge{padding-bottom:17px;border-bottom:1px solid var(--line)}
+#sheetBody .pair{gap:13px}
+#sheetBody .select select{font-size:1rem}
+#sheetError,.error{padding:12px 15px;border:1px solid #663936;background:#362222;color:#ffb5a8;border-radius:11px;font-size:.92rem}
+.w100{width:100%}
+#sheetBody .tabs button,#sheetBody .gradePicker button{min-height:35px;padding:6px 9px;font-size:.9rem}
+#sheetBody .tabs button[aria-pressed=true]{color:var(--lime)}
+#pickContent{display:flex;flex-direction:column;gap:14px}
+#pickContent .searchBar{position:relative}
+#pickContent .searchBar svg{position:absolute;top:50%;left:15px;transform:translateY(-50%);color:var(--muted)}
+#pickContent input[type=search]{padding:13px 12px 13px 43px;margin:0}
+#pickContent .gradePicker{background:none;border:0;padding:0;gap:8px}
+#pickContent .gradePicker button{background:#171a1f;border:1px solid #393f46}
+#pickContent .gradePicker button[aria-pressed=true]{background:#2b3623;border-color:#819364;color:var(--lime)}
+#playerList{display:grid;gap:2px}
+.playerRow{justify-content:flex-start;padding:9px 10px;margin:0 -10px;text-align:left;border-radius:12px}
+.playerRow .miniPic{width:58px;height:52px}
+.playerRow .ico{color:var(--lime);margin-left:auto}
+.playerRow:hover{background:var(--panel2)}
+.playerRow small{font-size:.825rem}
+#addCustom{color:var(--lime);min-height:40px}
+.emptyResult{padding:24px 10px;text-align:center}
+#costForm{display:grid;gap:0}
+.settingsGroup{padding:13px 0;border-top:1px solid var(--line)}
+.settingsGroup[open] .stack{padding:12px 0 8px}
+.settingsGroup[open] summary svg{transform:rotate(180deg)}
+.settingsGroup p{margin-top:6px;font-size:.9rem}
+#costForm .check{margin:12px 0 23px}
+#sheetBody label.check{display:flex;align-items:flex-start;font-weight:465;gap:9px;line-height:1.5;cursor:pointer;color:#d5dbe2}
+input[type=checkbox]{flex:none;width:17px;height:17px;margin:2px 0;accent-color:var(--lime)}
+input[type=datetime-local]{display:block;appearance:none;min-height:48px;max-width:100%}
+.formButtons,.shareButtons{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.shareButtons .mainButton{flex:1}
+.separator{border-top:1px solid var(--line);height:1px}
+.steps{counter-reset:step}
+.steps>div{position:relative;padding-left:39px}
+.steps>div:before{counter-increment:step;content:counter(step);position:absolute;top:0;left:0;display:grid;place-items:center;font-weight:630;font-size:.86rem;background:#324125;color:var(--lime);width:27px;height:27px;border-radius:50%}
+.sourceList{display:grid;gap:8px;color:#b9c0cc;font-size:.9rem;padding-left:20px;line-height:1.5}
+.toasts{position:fixed;bottom:34px;left:50%;width:max-content;max-width:min(490px,90%);padding:12px 20px;border:1px solid #535a62;border-radius:14px;background:#282c31;color:white;text-align:center;box-shadow:0 8px 28px #0007;opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .2s,transform .2s;z-index:10;font-size:.91rem}
+.toasts.visible{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+
+@media(min-width:1100px) and (max-height:820px){
+  :root{--space:24px}.top{height:66px}.pageHeader{margin:22px 0 18px}h1{font-size:2.05rem}
+  #poster{min-height:224px;padding-top:16px;padding-bottom:18px;gap:13px}
+  .controls{gap:14px;padding-top:17px;padding-bottom:11px}
+  .metrics{margin-top:16px}.plot{margin-top:18px}.seam{margin:16px 0 13px}
+  #breakdown{gap:8px}.details{margin:10px 0 15px}.heading{margin-bottom:8px}
+}
+@media(max-width:1110px){
+  :root{--space:22px;--gap:18px}
+  .shell{width:calc(100% - 60px)}.top{gap:42px}nav{gap:25px}.end{gap:10px}
+  .shelf{gap:12px}.tileBody{padding:12px}.tileBody b{font-size:.9rem}
+  .tileBody small{font-size:.76rem}.tilePic .num{font-size:6rem}
+  .metrics b{font-size:1.23rem}.metrics>div+div{padding-left:14px}.metrics .muted{font-size:.82rem}
+  #poster{min-height:235px}
+  #playerName{font-size:3.24rem}
+  .art img{transform:scale(1.05);transform-origin:top center}
+  .miniPic .art img{transform:none}
+  .switch button{padding-inline:13px}
+  .entry .pair,.buyGrid{gap:12px}
+  .cta .outline,.cta .mainButton{padding-inline:12px;font-size:.91rem}
+}
+@media(max-width:970px){
+  .shell{width:calc(100% - 44px)}.top{gap:32px}.brand{font-size:1.32rem}.brand img{width:38px;height:38px}
+  .locale{padding-right:14px;gap:6px}.top nav{gap:20px}.top nav button{font-size:.87rem;gap:6px}
+  .top{height:68px}.pageHeader{margin:24px 0 20px}
+  .workspace{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .num{font-size:12.5rem}.art.matthews img{width:63%;right:0%}
+  .art.marner img{width:55%;right:0}
+  .art.bedard img{width:53%;right:1%}
+  .art.celebrini img{top:-33%;width:59%;right:0}
+  .art.mcdavid img,.art.makar img{width:55%;right:0}
+  .miniPic .art.matthews img,.miniPic .art.mcdavid img,.miniPic .art.makar img{width:102%;right:7%}
+  .miniPic .art.bedard img{width:91%}
+  .tilePic .art img{width:66%;right:2%}
+  .tilePic .art.celebrini img{top:-39%}
+  .identity{padding-right:24%}#playerName{font-size:clamp(2.67rem,10cqw,3.25rem);margin-bottom:12px}
+  .setLine,.setLine:last-child{font-size:.83rem}
+  .switch button{padding-inline:10px;font-size:.82rem}
+  .prices .minor{font-size:.76rem}
+  .currency{height:56px;font-size:1.45rem}.prices label,.label{font-size:.86rem}
+  .buyGrid{grid-template-columns:1.16fr 1fr}.select select{padding-left:12px;font-size:.93rem}
+  .cta{gap:8px}.cta .outline,.cta .mainButton{padding-inline:9px;font-size:.88rem}
+  .tileBody small{font-size:.77rem;line-height:1.4}
+  .tileBody b{font-size:.875rem;line-height:1.3}
+  .shelf{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .savedGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .heroNumber strong{font-size:2.85rem}.heroNumber{gap:10px}.heroNumber span{font-size:.95rem}
+  .metrics .muted{font-size:.79rem}.metrics>div+div{padding-left:11px}
+  .metrics b{font-size:1.12rem}
+  .moneyRow,.moneyRow b{font-size:.9rem}
+}
+@media(min-width:791px) and (max-width:890px){
+  :root{--space:17px;--gap:13px;--radius:17px}
+  .shell{width:calc(100% - 36px)}.top{gap:26px}.top nav{gap:16px}.locale{font-size:.8rem}
+  #poster{min-height:223px}.setLine,.setLine:last-child{font-size:.79rem}
+  .gradeRow{gap:6px}.gradeRow .label{font-size:.82rem}.gradeRow button{font-size:.8rem;padding-inline:9px}
+  .subline{font-size:.77rem}.metrics b{font-size:1.05rem}.metrics .muted{font-size:.76rem}.cta .mainButton,.cta .outline{font-size:.84rem}
+}
+@media(max-width:790px){
+  :root{--space:23px;--gap:17px;--radius:17px;--navHeight:calc(65px + env(safe-area-inset-bottom))}
+  .shell{width:min(606px,calc(100% - 36px))}
+  body{padding-bottom:var(--navHeight)}
+  .top{height:63px;gap:8px;justify-content:space-between}
+  .brand{font-size:1.35rem;gap:4px}
+  .end{gap:4px;margin-right:-6px}.locale{margin-right:4px;gap:6px;padding-right:11px;font-size:.81rem}
+  .end .circle{height:40px;width:37px}.end .mobile{display:inline-flex}
+  .pageHeader{margin:20px 0 15px}.pageHeader h1{font-size:1.78rem}
+  .actions{gap:14px}.actions #share{display:none}.actions #reset{min-height:36px}
+  .top nav{position:fixed;inset:auto 0 0;z-index:6;gap:0;height:var(--navHeight);padding:0 max(12px,calc((100vw - 530px)/2)) env(safe-area-inset-bottom);border-top:1px solid var(--line);background:#14171bfa;backdrop-filter:blur(14px)}
+  .top nav button{flex:1;gap:4px;font-size:.78rem;line-height:1.3;flex-direction:column;font-weight:560}
+  .top nav button .ico{width:21px;height:21px}
+  .top nav button[aria-current=page]{color:var(--lime)}
+  .top nav button[aria-current=page]::after{display:none}
+  #savedCount{position:absolute;top:5px;left:calc(50% + 8px);font-size:.68rem;padding:1px 4px;background:#394335;color:var(--lime);min-width:17px}
+  .workspace,.twoCol{grid-template-columns:minmax(0,1fr)}
+  .stack,.line,.pair,.buyGrid{min-width:0}
+  #poster{min-height:224px;gap:18px;padding:16px var(--space) 18px}
+  #playerName{font-size:clamp(2.65rem,11.8cqw,3.45rem)}
+  .art.matthews img{right:0;width:60%}.art.bedard img{width:50%;right:3%}.art.mcdavid img{width:52%;right:0}.art.marner img{width:49%;right:2%}
+  .art.makar img{width:52%;right:2%}.art.celebrini img{width:56%;top:-40%}
+  .tilePic .art img{width:63%}.tilePic .art.celebrini img{top:-42%}
+  .num{font-size:13rem}
+  .miniPic .art img{transform:none}
+  .controls{padding:18px var(--space) 12px;gap:17px}
+  .gradeRow{gap:10px}.switch button{min-height:35px;padding:6px 14px}
+  .metrics .muted{font-size:.86rem}.metrics b{font-size:1.25rem}.metrics>div+div{padding-left:15px}
+  .heroNumber strong{font-size:3.1rem}
+  .prices label,.label,label{font-size:.9rem}
+  .currency input,.select select{font-size:1rem}
+  .currency:not(.small) input{font-size:1.46rem}
+  .buyGrid{grid-template-columns:1.1fr 1fr}
+  .prices .minor{padding:3px 0;font-size:.8rem}
+  .prices .line{line-height:1.25;height:19px}
+  .verifyLine{padding-top:10px}
+  .cta .outline,.cta .mainButton{padding-inline:14px;font-size:.93rem}
+  #mobileSummary{position:fixed;display:block;left:0;right:0;bottom:var(--navHeight);z-index:5;background:#1d2126fa;border-top:1px solid #45494f;box-shadow:0 -8px 28px #0003;backdrop-filter:blur(10px)}
+  #jumpResult{display:flex;justify-content:space-between;width:min(calc(100% - 40px),540px);margin-inline:auto;gap:15px;padding:12px 0}
+  #jumpResult span{display:grid;min-width:0;gap:2px}
+  #jumpResult b{font-size:1.13rem;letter-spacing:-.04em;overflow-wrap:anywhere}
+  #jumpResult small{font-weight:500;font-size:.78rem}
+  #jumpResult span:first-child b{color:var(--signal)}
+  #jumpResult .summaryAction{border-radius:10px;background:var(--lime);color:#15210e;display:inline-flex;font-size:.86rem;align-items:center;min-height:40px;padding:0 17px;font-weight:650}
+  .discover{margin-top:23px}.discover h2,.subHeader h2{font-size:1.25rem}
+  .shelf{display:flex;gap:12px;overflow-x:auto;margin:12px -2px 0;scroll-snap-type:x proximity;padding:0 2px 8px;scrollbar-width:thin;scrollbar-color:#444952 transparent}
+  .shelf .tile{flex:0 0 181px;scroll-snap-align:start}.tileBody b{font-size:.92rem}.tileBody small{font-size:.79rem}
+  footer{margin-top:25px;font-size:.8rem;flex-direction:column;gap:13px;text-align:center;padding:22px 0 26px}
+  .toasts{bottom:calc(var(--navHeight) + 87px)}
+  .notice{gap:8px;flex-wrap:wrap}.notice>span{flex:1;min-width:175px}
+  dialog{max-height:calc(100dvh - 40px)}
+  .twoCol .inset{gap:15px}.inset .line{flex-wrap:wrap}
+  #savedGrid .savedActions{gap:8px}.savedActions button{padding-inline:8px;font-size:.86rem}
+}
+@media(max-width:580px){
+  :root{--space:18px;--radius:16px;--gap:16px}
+  .shell{width:calc(100% - 30px)}
+  .top{height:59px}
+  .locale{font-size:.78rem;gap:5px}.locale>span[data-ico]{display:none}
+  .brand{font-size:1.22rem;gap:3px}.brand img{width:35px;height:35px}
+  .pageHeader{margin:15px 0 13px}.pageHeader h1{font-size:1.66rem}
+  #poster{min-height:200px;gap:14px;padding:14px var(--space) 17px}
+  .glass:not(.save){font-size:.81rem;min-height:34px;padding:0 10px;gap:6px}
+  .glass.save{margin-right:-4px}.identity{padding-right:20%}
+  #playerName{font-size:clamp(2.5rem,12.3cqw,3rem);margin-bottom:9px}
+  #playerName.single{font-size:clamp(1.7rem,9.5cqw,2.65rem)}
+  .setLine,.setLine:last-child{font-size:.785rem}
+  .art.matthews img{width:64%;top:2%;right:0}.art.marner img{width:54%;top:-5%}.art.celebrini img{top:-30%;width:61%;right:-1%}
+  .art.mcdavid img,.art.makar img{width:58%;top:1%}.art.bedard img{width:56%;top:1%;right:1%}
+  .tilePic .art img{width:65%;right:1%}.tilePic .art.celebrini img{top:-42%}
+  .miniPic .art.matthews img,.miniPic .art.mcdavid img,.miniPic .art.makar img{top:0;width:102%;right:7%}
+  .miniPic .art.celebrini img{top:-35%;width:100%;right:6%}
+  .miniPic .art.marner img{width:85%;top:-6%;right:12%}.miniPic .art.bedard img{width:90%;top:0%}
+  .num{font-size:11.5rem;right:1%}
+  .switch button{padding-inline:11px}.controls{gap:16px;padding:16px var(--space) 11px}
+  .entry .pair,.buyGrid{gap:12px}.exitRow #exit{min-width:194px}
+  .prices label,.label,label{font-size:.865rem}
+  .subline{font-size:.79rem;line-height:1.45}
+  .currency,.currency.small{padding-inline:11px 9px}
+  .currency:not(.small){height:52px;font-size:1.31rem}.currency:not(.small) input{font-size:1.31rem}
+  .buyGrid{grid-template-columns:1.22fr 1fr;}
+  .buyGrid select{height:44px;padding:10px 27px 10px 11px;letter-spacing:-.035em}
+  .buyGrid [data-ico]{right:9px}
+  .buyGrid .currency.small{height:46px}
+  .metrics b{font-size:1.125rem}.metrics .muted{font-size:.8rem}.metrics>div+div{padding-left:12px}
+  .heading,.verifyLine,.exitRow{gap:7px}
+  .cta{gap:9px}.cta .outline,.cta .mainButton{padding-inline:9px;gap:7px;font-size:.86rem}
+  .heroNumber strong{font-size:clamp(2.5rem,11vw,3rem)}
+  .heroNumber{margin-top:10px;gap:12px;row-gap:0}.heroNumber span{font-size:.95rem}
+  .moneyRow,.moneyRow b{font-size:.9rem}
+  .savedGrid{grid-template-columns:minmax(0,1fr)}
+  .savedInfo small{min-height:0}
+  .logRow{grid-template-columns:1fr 1fr 28px;font-size:.83rem;gap:7px}
+  .logRow .circle{width:28px}
+  dialog{border:0;border-radius:20px 20px 0 0;max-width:100%;width:100%;margin:auto auto 0;max-height:94dvh}
+  dialog::backdrop{backdrop-filter:blur(4px)}
+  .sheetHead{padding:17px 18px 14px 20px}
+  .sheetHead h2{font-size:1.32rem}
+  #sheetBody{padding:4px 20px max(24px,env(safe-area-inset-bottom));gap:16px}
+  .playerRow{padding-block:6px;gap:11px}
+  #sheetBody .tabs button,#sheetBody .gradePicker button{font-size:.85rem;padding-inline:7px}
+  .linkRow{padding:13px 12px;gap:12px}
+  .linkRow>svg:last-child{width:15px;height:15px}
+  .linkRow small,.playerRow small{font-size:.8rem}
+  #costForm .currency.small{padding-inline:11px}
+  .inset p,dialog p,.empty p{font-size:.92rem}
+}
+@media(max-width:445px){
+  .gradeRow>.label{display:none}.gradeRow .switch{width:100%}
+  .gradeRow button{font-size:.86rem}
+  .prices{position:relative}
+  .prices .minor{position:absolute;top:calc(100% + 5px);right:0;line-height:1.4;min-height:27px;z-index:1;padding-left:5px}
+  .subline{min-height:27px;margin-top:-11px;padding-right:82px;align-items:flex-start;font-size:.77rem}
+  .subline .ico{margin-top:1px}
+  .subline span{flex:1}
+  .metrics .muted{font-size:.76rem}
+  .line .plain{font-size:.82rem}
+  #matchMark{font-size:.76rem}
+  .line.exitRow .label{font-size:.81rem}
+  .exitRow #exit{min-width:0}.exitRow #exit button{padding-inline:11px}
+  .buyGrid select{font-size:1rem}
+  .buyGrid{grid-template-columns:minmax(0,1.27fr) minmax(0,1fr)}
+  .buyGrid>*{min-width:0}
+  #checkoutNote{font-size:.76rem;align-self:center}
+  .logRow small{font-size:.78rem}
+}
+@media(max-width:375px){
+  :root{--space:14px;--gap:13px}
+  .shell{width:calc(100% - 22px)}.locale{border:0;padding-right:0;font-size:.74rem}.end{gap:1px}
+  #poster{min-height:188px}.glass.save{width:34px;height:34px}
+  #playerName{font-size:2.33rem}.identity{padding-right:14%}.setLine,.setLine:last-child{font-size:.74rem}
+  .cta .mainButton,.cta .outline{font-size:.83rem;padding:0 9px}.cta button .ico{width:16px}
+  .metrics b{font-size:1.02rem}.metrics .muted{font-size:.739rem}.metrics>div+div{padding-left:8px}
+  .bigLabel{font-size:.9rem}#pill{font-size:.77rem;padding-inline:9px}
+  .prices label,.label,label{font-size:.82rem}
+  .entry .pair,.buyGrid{gap:9px}
+  .exitRow #exit button{padding-inline:9px;font-size:.8rem}.exitRow .label{font-size:.8rem}
+  .buyGrid{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr)}
+  #jumpResult{width:calc(100% - 26px);gap:10px}#jumpResult .summaryAction{padding-inline:12px;font-size:.81rem}
+  #jumpResult b{font-size:1.03rem}
+  #sheetBody{padding-inline:16px}.sheetHead{padding-inline:16px}
+  .linkRow{gap:8px;padding-inline:10px}.linkRow b{font-size:.89rem}.linkRow small{font-size:.79rem}
+}
+@media(max-width:349px){
+  .locale{display:none}
+  .gradeRow button{font-size:.8rem;padding-inline:7px}
+  .exitRow #exit button{font-size:.78rem;padding-inline:7px}
+  .cta button span[data-ico]{display:none}
+  .buyGrid select{padding-left:8px;padding-right:20px;font-size:.918rem}
+  .buyGrid [data-ico]{right:4px}.buyGrid [data-ico] svg{width:15px}
+  .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .metrics b{font-size:.94rem}.metrics .muted{font-size:.71rem}
+  #sheetBody .tabs button,#sheetBody .gradePicker button{padding-inline:5px;font-size:.8rem}
+  .line .minor{font-size:.76rem}
+  .formButtons button{font-size:.83rem}.formButtons .mainButton,.formButtons .outline{padding-inline:11px}
+  #alertRecipe .line h2{font-size:1.11rem}
+}
+</style>
+</head>
+<body>
+<svg id="clipping" aria-hidden="true" width="0" height="0" style="position:absolute"></svg>
+<a class="skip" href="#workspace">Skip to calculator</a>
+<header>
+  <div class="shell top">
+    <button id="home" class="brand" aria-label="Card Radar home"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Card<span>Radar</span></span></button>
+    <nav aria-label="Main">
+      <button data-page="deal" aria-current="page"><span data-ico="calc"></span>Deal checker</button>
+      <button data-page="saved"><span data-ico="star"></span>Watchlist<span id="savedCount" hidden></span></button>
+      <button data-page="alerts"><span data-ico="bell"></span>Alerts</button>
+    </nav>
+    <div class="end">
+      <span class="locale"><span data-ico="pin" data-size="16"></span>Toronto<span class="dot"></span>CAD</span>
+      <button class="circle" id="settings" aria-label="Costs and profit targets" title="Costs and profit targets"><span data-ico="tune" data-size="20"></span></button>
+      <button class="circle mobile" id="shareMobile" aria-label="Share"><span data-ico="share"></span></button>
+    </div>
+  </div>
+</header>
+<main class="shell" id="workspace">
+<section id="deal">
+  <div class="pageHeader">
+    <h1>Deal checker</h1>
+    <div class="actions">
+      <button id="reset" class="plain" title="Reset this example"><span data-ico="reset" data-size="16"></span>Reset</button>
+      <button id="share" class="outline"><span data-ico="share" data-size="16"></span>Share deal</button>
+    </div>
+  </div>
+  <div id="shared" class="notice" hidden></div>
+  <div class="workspace">
+    <section class="panel entry">
+      <div class="poster" id="poster">
+        <div id="picture"></div>
+        <div class="posterActions">
+          <button class="glass" id="change"><span data-ico="cards" data-size="16"></span>Change card<span data-ico="arrow" data-size="14"></span></button>
+          <button class="glass save" id="save" aria-label="Add to watchlist" title="Add to watchlist" aria-pressed="false"><span data-ico="star" data-size="20"></span></button>
+        </div>
+        <div class="identity">
+          <div id="playerName"></div>
+          <div class="setLine" id="setName"></div>
+          <div class="setLine" id="setNumber"></div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="line gradeRow"><span class="label">Condition</span><div class="switch" id="grade" role="group" aria-label="Card condition"></div></div>
+        <div class="pair prices">
+          <label><span id="askLabel">Asking price</span><span class="currency"><span>$</span><input type="number" aria-label="Asking price in CAD" min="0.01" max="1000000" step=".01" inputmode="decimal" id="ask"></span></label>
+          <div><div class="line"><label for="market">Market value</label><button id="editMarket" class="minor">Check sales</button></div><span class="currency"><span>$</span><input id="market" aria-label="Market value in CAD" type="number" min="0.01" max="1000000" step=".01" inputmode="decimal"></span></div>
+        </div>
+        <div id="sample" class="subline"></div>
+        <div class="buyGrid">
+          <label>Buying through<span class="select"><select id="route">
+            <option value="pickup">Toronto pickup</option><option value="ebay">eBay Canada</option><option value="final">Final checkout</option>
+          </select><span data-ico="arrow"></span></span></label>
+          <label id="travelLabel"><span id="travelName">Trip cost</span><span class="currency small"><span>$</span><input type="number" min="0" max="1000000" inputmode="decimal" step=".01" id="travel"></span></label>
+          <small id="checkoutNote" hidden>Use the full CAD total, including all tax, delivery, currency conversion and import costs.</small>
+        </div>
+        <div class="line exitRow"><span class="label">Resell through</span><div id="exit" class="switch" role="group" aria-label="Resale method"><button data-exit="ebay">eBay</button><button data-exit="cash">Cash offer</button></div></div>
+        <div class="pair" id="cashFields" hidden>
+          <label>Firm cash offer<span class="currency small"><span>$</span><input id="offer" type="number" step=".01" inputmode="decimal" placeholder="0" min=".01" max="1000000"></span></label>
+          <label>Selling costs<span class="currency small"><span>$</span><input id="cashTrip" type="number" step=".01" inputmode="decimal" min="0" value="0"></span></label>
+        </div>
+        <div class="line verifyLine">
+          <button id="verify" class="inlineBtn"><span data-ico="shield"></span><span id="verifyText">Check listing title</span></button>
+          <span id="matchMark"></span>
+        </div>
+      </div>
+    </section>
+    <section class="panel output" id="result">
+      <div id="invalid" hidden role="alert"></div>
+      <div id="calcView">
+        <div id="lead" aria-live="polite" aria-atomic="true">
+          <div class="line"><span class="bigLabel" id="profitLabel">Estimated profit</span><span id="pill"></span></div>
+          <div class="heroNumber"><strong id="profit"></strong><span id="roi"></span></div>
+          <div class="metrics">
+            <div><span class="muted" id="capLabel">Max offer</span><b id="cap"></b></div>
+            <div><span class="muted">Total cost</span><b id="total"></b></div>
+            <div><span class="muted" id="discLabel">Below market</span><b id="discount"></b></div>
+          </div>
+        </div>
+        <div class="plot">
+          <div class="gauge"><div id="fill"></div><div id="tick"></div></div>
+          <div class="plotCaption" id="targetText"></div>
+        </div>
+        <div class="seam"></div>
+        <div class="line heading"><h2>Price breakdown</h2><button class="plain" id="adjust"><span data-ico="tune" data-size="16"></span>Edit costs</button></div>
+        <div id="breakdown"></div>
+        <details class="details" id="explain">
+          <summary>How we calculate this<span data-ico="arrow" data-size="15"></span></summary>
+          <div id="explainBody"></div>
+        </details>
+        <div class="cta">
+          <button id="find" class="mainButton"><span data-ico="search" data-size="20"></span>Find listings</button>
+          <button id="createAlert" class="outline"><span data-ico="bell"></span>Set up alert</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="discover">
+    <div class="line"><h2 id="browseHeading">Hockey cards</h2><button class="plain" id="browse">Browse all cards</button></div>
+    <div class="shelf" id="shelf"></div>
+  </section>
+</section>
+<section id="saved" hidden>
+  <div class="pageHeader"><h1>Watchlist</h1><button id="newSaved" class="outline"><span data-ico="plus"></span>Add card</button></div>
+  <p class="lede">Your cards and price limits on this browser. Save an alert with the marketplace to receive notifications.</p>
+  <div id="savedGrid"></div>
+</section>
+<section id="alerts" hidden>
+  <div class="pageHeader"><h1>Alerts</h1><button class="outline" id="logAction"><span data-ico="plus"></span>Log a find</button></div>
+  <div class="twoCol">
+    <section class="panel inset" id="alertRecipe"></section>
+    <section class="panel inset guide">
+      <h2>Get notified on your phone</h2>
+      <p>Card Radar calculates your price limit. Save a search with a service below to get alerts when this page is closed.</p>
+      <details open><summary>eBay saved search<span data-ico="arrow" data-size="16"></span></summary><p>Open the filtered eBay search. Confirm Buy It Now, condition, delivery to your postal code and the item limit. Choose Save this search in eBay, then enable app notifications.</p></details>
+      <details><summary>Facebook Marketplace<span data-ico="arrow" data-size="16"></span></summary><p>Open the Toronto search. Check the pickup radius, sort by newest and use Notify Me if available. Confirm the price is for one card and inspect both sides.</p></details>
+      <details><summary>uBuyFirst alerts<span data-ico="arrow" data-size="16"></span></summary><p>Copy the keywords and enter the maximum price at <a href="https://app.ubuyfirst.com/" target="_blank" rel="noopener noreferrer">uBuyFirst</a>. Set Canada, CAD, Buy It Now, shipping destination and condition. Under Notify select a private channel with image, price and listing link. Confirm delivery on your device.</p></details>
+      <p class="fine">Refresh saved caps when sales or costs change. A watchlist entry by itself never sends a notification.</p>
+    </section>
+  </div>
+  <div class="line subHeader"><h2>Alert log</h2><div class="actions"><button class="plain" id="importLog">Import</button><button class="plain" id="exportLog">Export</button><input id="logFile" type="file" accept=".json,application/json" hidden></div></div>
+  <div id="logBody"></div>
+</section>
+</main>
+<footer class="shell"><div>Card Radar <span>·</span> Toronto, Canada <span>·</span> All prices in CAD</div><div><button id="about">How it works</button><button id="credits">Sources & credits</button></div></footer>
+<div id="mobileSummary" hidden><button id="jumpResult"><span><small id="quickLabel">Est. profit</small><b id="quickProfit"></b></span><span><small id="miniCapTitle">Max offer</small><b id="quickCap"></b></span><span class="summaryAction">View math</span></button></div>
+<dialog id="sheet" aria-labelledby="dialogTitle"><div class="sheetHead"><h2 id="dialogTitle"></h2><button id="dismiss" class="circle" aria-label="Close dialog"><span data-ico="close" data-size="21"></span></button></div><div id="sheetBody"></div></dialog>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<noscript>This calculator needs JavaScript enabled.</noscript>
+<script>(()=>{
+'use strict';
+const photoSrc=id=>'assets/cards/'+id+'.jpg'
+const defaults={"minNet":30,"minRoiPct":20,"minDiscountPct":25,"budget":0,"shipping":12,"pickup":10,"extra":0,"rawHaircutPct":12,"slabHaircutPct":5,"reservePct":3,"postage":15,"packing":2,"feePct":13.25,"buyTaxPct":13,"buyerTaxPct":13,"feeTaxPct":13,"cashOffer":0,"cashTravel":0};
+function parseVerified(text,t) {
+  const rows=text.trim().split(/\r?\n/).filter(x=>x.trim()).map((line,i)=>{
+    const fields=line.split(',').map(x=>x.trim())
+    const [date,val,receipt]=fields
+    if(fields.length!==3 || !/^\d{4}-\d\d-\d\d$/.test(date) || !Number.isFinite(Date.parse(date)) ||
+      new Date(date).toISOString().slice(0,10)!==date || !/^\d+(?:\.\d{1,2})?$/.test(val) || !/^[a-zA-Z0-9._-]{1,64}$/.test(receipt))
+      throw Error('Line '+(i+1)+' needs YYYY-MM-DD, price in CAD, sale ID. Omit $ signs and thousands separators.')
+    return {date,amount:Number(val),id:/^\d{9,15}$/.test(receipt)?'ebay:'+receipt:receipt,currency:'CAD',units:1,
+      confirmed:true,checkedByUser:true,verifiedTarget:t.id}
+  })
+  return {rows,asOf:new Date().toISOString()}
+}
+function checkBook(t,b,books) {
+  const p=priceBook(t,b)
+  if(!p.ready) throw Error(p.issues.join(' · '))
+  if(p.n!==b.rows.length) throw Error('Check the sales. Excluded rows include '+Object.keys(p.reasons).join(', ')+'.')
+  const ids=new Set([...books].filter(([id])=>id!==t.id).flatMap(([,rec])=>rec.rows.map(r=>r.id)))
+  if (b.rows.some(r=>ids.has(r.id))) throw Error('A sale ID also appears under another watch.')
+  return p
+}
+
+// All public amounts are CAD dollars. Round each charge once, in cents.
+function cents(x) {
+  if (typeof x !== 'number' || !Number.isFinite(x) || x < 0 || x > 1e7) throw Error('Invalid money amount')
+  return Math.round(x * 100 + 1e-7)
+}
+const dollars = n => n / 100
+const cad = n => n == null ? '—' : new Intl.NumberFormat('en-CA', {style:'currency', currency:'CAD'}).format(n)
+const take = (n, pct) => Math.round(n * Math.round(pct * 100) / 10000)
+const floorRate = (n, pct) => Math.floor(n * Math.round(pct * 100) / 10000)
+
+function checkSettings(s) {
+  for (const key of ['minNet','shipping','pickup','extra','postage','packing','cashOffer','cashTravel','budget']) cents(s[key])
+  for (const key of ['minRoiPct','minDiscountPct','rawHaircutPct','slabHaircutPct','reservePct','buyTaxPct','buyerTaxPct','feeTaxPct','feePct']) {
+    const n = s[key]
+    if (!Number.isFinite(n) || n < 0 || n > (key === 'minRoiPct' ? 1000 : 100)) throw Error('Invalid percent for ' + key)
+  }
+}
+
+// Solve the largest item-only price that still passes every gate. A reference
+// price is the card's price before buyer taxes. Buyer-paid shipping on resale
+// is set to zero, so postage can never quietly inflate the forecast.
+function quote({market, raw, settings: s, route = 'ebay', exit = 'ebay', ask = 0, low = null}) {
+  checkSettings(s)
+  if (!['ebay','pickup'].includes(route) || !['ebay','cash'].includes(exit) || typeof raw !== 'boolean') throw Error('Invalid route, exit or card type')
+  const m = cents(market)
+  if (m <= 0 || (low != null && (!cents(low) || low > market))) throw Error('Check market and lower-quartile price')
+  if (exit === 'cash' && !cents(s.cashOffer)) throw Error('Enter a current cash offer before using this exit.')
+  const guarded = Math.min(low == null ? m : cents(low), floorRate(m, 100 - (raw ? s.rawHaircutPct : s.slabHaircutPct)))
+  const gross = exit === 'cash' ? cents(s.cashOffer) : guarded
+  const feeBase = gross + take(gross, s.buyerTaxPct)
+  if (feeBase > 750000 && exit === 'ebay') throw Error('Total above C$7,500. Use a separate fee schedule.')
+  const fee = exit === 'cash' ? 0 : take(feeBase,s.feePct) + (feeBase > 1000 ? 40 : 30)
+  const feeTax = take(fee, s.feeTaxPct)
+  const dispatch = exit === 'cash' ? cents(s.cashTravel) : cents(s.postage) + cents(s.packing)
+  const reserve = exit === 'cash' ? 0 : take(gross, s.reservePct)
+  const proceeds = gross - fee - feeTax - dispatch - reserve
+  const roiBps = Math.round(s.minRoiPct * 100)
+  const limits = {
+    profit: proceeds - cents(s.minNet),
+    ROI: Math.floor(proceeds * 10000 / (10000 + roiBps)),
+    discount: floorRate(m,100 - s.minDiscountPct),
+    budget: s.budget > 0 ? cents(s.budget) : Infinity
+  }
+  const cap = Math.min(...Object.values(limits))
+  const binding = Object.keys(limits).filter(k => limits[k] === cap).join(' + ')
+  const cost = (item, ship) => item + ship + (route === 'ebay' ? take(item + ship, s.buyTaxPct) : cents(s.pickup)) + cents(s.extra)
+  const shipping = route === 'ebay' ? cents(s.shipping) : 0
+  const maxFor = ship => {
+    if (cost(1,ship) > cap) return null
+    let left = 1, right = cap
+    while (left < right) {
+      const middle = Math.ceil((left + right) / 2)
+      if (cost(middle,ship) <= cap) left = middle
+      else right = middle - 1
+    }
+    return dollars(left)
+  }
+  const item = cents(ask)
+  const landed = cost(item,shipping)
+  return {
+    market, gross:dollars(gross), fee:dollars(fee), feeTax:dollars(feeTax),
+    cashFloor:dollars(landed + Math.max(cents(s.minNet),Math.ceil(landed*roiBps/10000))),
+    hardStop:landed>limits.budget || landed>limits.discount,
+    signature:exit==='ebay' && feeBase>=75000,
+    dispatch:dollars(dispatch), reserve:dollars(reserve), proceeds:dollars(proceeds),
+    maxLanded:cap > 0 ? dollars(cap) : null, maxItem:maxFor(shipping), maxWithShipping:maxFor(0), binding,
+    inboundTax:route === 'ebay' ? dollars(take(item+shipping,s.buyTaxPct)) : 0,
+    landed:dollars(landed), profit:dollars(proceeds-landed), breakEven:dollars(proceeds),
+    roi:landed ? 100 * (proceeds - landed) / landed : null,
+    discount:100 * (m - landed) / m, pass:item > 0 && landed <= cap,
+    missed:Object.keys(limits).filter(k => landed > limits[k])
+  }
+}
+
+function keywords(t) {
+  const state = t.raw ? (t.key === 'lp' ? ' (LP,"lightly played")' : ' -psa -bgs -cgc') : ' ("' + t.grade + '",' + t.key + ')'
+  const exclude = t.kind === 'pokemon'
+    ? ' -lot -proxy -metal -sv2a -japanese -jumbo -damaged -case'
+    : ' -lot -jumbo -outburst -acetate -clear -exclusives -reprint'
+  return t.query + state + exclude
+}
+
+// Broad local leads get visual review. eBay saved searches are narrower.
+// Upper price is item-only. The shipping assumption has already been deducted.
+function searches(t, itemMax, pickupMax) {
+  const params = new URLSearchParams({_nkw:keywords(t), _sacat:t.kind === 'pokemon' ? '183454':'261328',
+    LH_BIN:'1', _sop:'10', LH_ItemCondition:t.raw ? '4000' : '2750'})
+  if (itemMax != null) params.set('_udhi', itemMax.toFixed(2))
+  const sold = new URLSearchParams({_nkw:t.query + (t.kind==='hockey'?' Young Guns':' 151') + ' ' + (t.raw ? '-PSA -BGS -CGC' : t.grade), LH_Sold:'1',LH_Complete:'1',_sop:'13'})
+  const region = new URLSearchParams({query:t.facebook + (t.raw ? '' : ' ' + t.grade), sortBy:'creation_time_descend'})
+  if (pickupMax != null) region.set('maxPrice', String(Math.floor(pickupMax)))
+  return {ebay:'https://www.ebay.ca/sch/i.html?' + params, sold:'https://www.ebay.ca/sch/i.html?' + sold,
+    facebook:'https://www.facebook.com/marketplace/toronto/search/?' + region}
+}
+
+// Deterministic title screen for this small, explicitly defined watchlist.
+// A match means "worth opening the listing". No title authenticates a card.
+const textKey = s => String(s ?? '').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
+  .replace(/[‐‑–—]/g,'-').replace(/\s+/g,' ').trim()
+const unsafeProduct = /\b(?:reprints?|rp|proxy|proxies|facsimile|fake|replicas?|custom|digital|nft|virtual|code|redeem|redemption|mystery|breaks?|packs?(?![- ]fresh)|booster|box|boxes|empty|sleeves?|slab only|no card|case|guard|protectors?|stand|displays?|stickers?|poster|artwork|insert|extended art|metal|gold plated|jumbo|oversiz\w*|mini|damaged|damage|creases?|creased|dent\w*|scratch\w*|whitening|wear|ding\w*|faded|bent|surface issue|scuff\w*|print line|off cent\w*|trimmed|altered|error|misprint|autographs?|auto|signed|signatures?|photos? only|rerelease|extension|gift with purchase|lookalike|authentic only|qualifier|mk|oc|st|mc|pd|stain|miscut|presale|pre[- ]?order|stock photo|deposit|obo down|placeholder|read|see desc\w*|as is|repacks?|wanted|wtb|iso|trade only)\b/i
+const multi = /\b(lots?|bundle|pair|trio|duo|both|playset|master set|evolution set|choose|pick|select|choice|each|collection|multi|quantity|set of|complete set|cards|consecutive|various|multiple|assorted|copies|per card|per piece)\b|\b(?:x\s*(?:[2-9]|\d{2,})|(?:[2-9]|\d{2,})\s*x)\b|(?:\s\+\s|\s&\s(?!(?:violet|v)\b))/
+const foreign = /\b(?:sv2a|sva|jp|jpn|jap|japanese|japonais|fr|french|francais\w*|francaise|francophone|deu|deutsch|german|espanol|spanish|italian\w*|ita|korean|kr|kor|cn|chn|chinese|portuguese|pt|thai|indonesian|dutch|russian|hindi|japones\w*|japao)\b|[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/
+const hockeyVariants = /\b(?:outbursts?|clear\s*cut|clear|cut|ygc|canvas|exclusives?|gloss\w*|acrobat|renewed|tribute|foil\w*|speckle|silver|gold|red|green|blue|pink|purple|rainbow|acetate|black\s*and\s*white|deluxe|c451|parallel|variant|variation|epack|e-pack|retro|buyback|reprint|die\s*cut|diecut|engrained|photo variation|draft|draft day|trading card day|fantasy|premier|mvp|o-pee-chee|opc|french|first print|udx|rookie debut|update|extended|numbered|patch|memorabilia|jersey|stature|parallels|ssp)\b|\/\s*(?:1|5|10|15|20|25|49|50|75|99|100|199|250|499)\b/
+const otherFinish = /\b(?:promo|reverse|stamped|stamp|cosmos|master\s*ball|poke\s*ball|parallel|alternate print|1st edition|first edition|shadowless|non[- ]?holo|proxy|fan art|world championships?|metallic|gold|rainbow|shiny|jumbo|oversized|topps)\b/
+const conditionPatterns = {
+  nm:/\b(?:nm(?:\+)?|(?:near|nr)[- ]?mint)\b/,
+  lp:/\b(?:lp|lightly[- ]?played|light play|lightly play)\b/,
+  lower:/\b(?:mp|hp|dmg|played|heavy play|moderate play|damaged|poor|fair|very good|vg|excellent|ex condition|pld)\b/
+}
+const grader = /\b(?:psa|bgs|cgc|sgc|ksa|hga|gma|csg|tga|ars|pgs|bccg|bvg|ace|tag|beckett|ags|pca|mnt|gm[at]|gsg|aig|slab|slabbed|graded)\b/
+const negatedGrade = /\b(?:not|no|non|like|hope|chase|could be|equivalent|looks like|ready for|aiming for|potential|candidate|worthy|contender|possible|chance at|likely|should be|projected|grade it|quality|or better than)\b|\?/
+
+function identify(t, row) {
+  const title = textKey(row.title)
+  const condition = textKey(row.condition)
+  const context = (title + ' ' + condition).trim().replace(/\b(?:\d{2,3}\s*hp|hp\s*\d{2,3})\b/g,' ')
+  const reject = reason => ({state:'reject', reason})
+  const review = reason => ({state:'review', reason})
+  const name = textKey(t.name)
+  const rawState = textKey(row.rawCondition)
+  if (!title || !new RegExp('\\b' + name.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&').replace(/ /g, '[- ]?') + '\\b').test(title)) return reject('Wrong or missing name')
+  if (row.single === false || row.variation === true || multi.test(title) || unsafeProduct.test(context)) return reject('Lot, replica, accessory, damage or excluded listing')
+  if ((row.language && !['en','eng','english'].includes(textKey(row.language))) || foreign.test(title)) return reject('Other language or print')
+  if (row.year && Number(row.year) !== t.year) return reject('Wrong production year')
+  if (row.number && String(row.number) !== t.number) return reject('Card number conflicts with listing details')
+  if (row.variant && textKey(row.variant) !== (t.kind === 'pokemon' ? 'holo' : 'base')) return reject('Other variant')
+  const problems = []
+  if (t.kind === 'pokemon') {
+    if ([...title.matchAll(/#\s*(\d{1,3})(?!\d)/g)].some(m=>m[1]!==t.number.split('/')[0])) return reject('Conflicting card number')
+    const fractions = [...title.matchAll(/\b(\d{1,3})\s*\/\s*(\d{1,3})\b/g)].map(m => m[1] + '/' + m[2])
+    if (fractions.some(x => x !== t.number) || otherFinish.test(title)) return reject('Other number, print or finish')
+    if (/\b(?:obf|paldean fates|obsidian flames|evolutions|brilliant stars|champion.s path|zenith|destined rivals|prismatic|svp|base set|celebrations)\b/.test(title)) return reject('Other Pokémon set')
+    if (!fractions.length && row.number !== t.number) problems.push('Missing full collector number')
+    if (!/\b(?:151|sv151|mew|sv3\.5)\b/.test(title) && row.setId !== 'sv03.5') problems.push('Missing 151 set')
+    if (row.setId && row.setId !== 'sv03.5') return reject('Other set')
+    if (/\b20\d{2}\b/.test(title) && [...title.matchAll(/\b20\d{2}\b/g)].some(x=>Number(x[0])!==t.year)) return reject('Other year')
+    if (t.family === 'zard' && /\b(?:charmander|charmeleon|006|183|ultra rare|double rare|golden|vmax|gx)\b/.test(title)) return reject('Other Charizard or mixed set')
+    if (t.family === 'pikachu' && /\b(?:raichu|pikachu ex|vmax|special illustration|sir|025)\b/.test(title)) return reject('Other Pikachu or mixed set')
+    if (!row.language && !/\b(?:eng|english|en|mew-en)\b/.test(title)) problems.push('Confirm English print')
+  } else if (t.kind === 'hockey') {
+    const series=t.series ?? 2
+    const wrongSeries=[...title.matchAll(/\b(?:series\s*|s)([1-3])\b/g)].some(m=>Number(m[1])!==series)
+    if (hockeyVariants.test(title.replace(/\b(20\d\d|\d\d)\s*[-/]\s*(\d\d|20\d\d)\b/g, ' ')) || wrongSeries) return reject('Other hockey parallel or series')
+    if (new Set(title.match(/\b(?:bedard|celebrini|matthews|mcdavid|marner|makar)\b/g)).size>1) return reject('Multiple players')
+    const yr = String(t.year), next = String(t.year+1).slice(-2)
+    const years = [...title.matchAll(/\b(20\d\d|\d\d)\s*[-/]\s*(\d\d|20\d\d)\b/g)]
+    if (years.some(x=>x[1].slice(-2)!==yr.slice(-2)||x[2].slice(-2)!==next)) return reject('Other hockey season')
+    const yearless = title.replace(/\b(20\d\d|\d\d)\s*[-/]\s*(\d\d|20\d\d)\b/g, ' ')
+    if ([...yearless.matchAll(/\b20\d\d\b/g)].some(m=>m[0]!==yr)) return reject('Wrong year')
+    if (!years.length && !new RegExp('\\b'+yr+'\\b').test(title) && Number(row.year)!==t.year) problems.push('Confirm season')
+    if (!new RegExp('\\b' + t.number + '\\b').test(title) && row.number !== t.number) problems.push('Missing number')
+    if (!/\b(?:young\s*guns?|yg)\b/.test(title) || !/\b(?:upper\s*deck|ud)\b/.test(title)) problems.push('Confirm Upper Deck Young Guns')
+    if (/\b(?:sp authentic|spx|allure|black diamond|ice premieres)\b/.test(title) || [...title.matchAll(/#\s*(\d+)\b/g)].some(m=>m[1]!==t.number)) return reject('Other set or number')
+  } else return review('Card family has no identity rules')
+  if (row.gradeQualifier || row.autoGrade) return reject('Qualifier or autograph grade')
+  if (t.raw) {
+    if (row.graded===true || grader.test(context) || /\b(?:psa|cgc|sgc|bgs|tag|tga|ars|pgs|ksa)\s*\d|gem\s*(?:mt|mint)|mint\s*10|grade\s*\d/.test(context) || row.grader || row.grade != null) return reject('Grading claim on raw watch')
+    const want = t.key
+    const low = conditionPatterns.lower.test(context.replace(/\blightly[- ]?played\b/g,' '))
+    if (/\bnm\s+10\b/.test(context) || low || (rawState && rawState !== want) || conditionPatterns[want === 'nm'?'lp':'nm'].test(context)) return reject('Condition differs or conflicts')
+    if (/\b(?:not|maybe|possibly|borderline|almost|looks|read|played condition)\b|\?|(?:nm|near[- ]mint)\s*[-–]\s*(?:$|lp\b)/.test(context)) return review('Uncertain raw condition')
+    if (!rawState && !conditionPatterns[want].test(context)) problems.push('Missing raw condition')
+  } else {
+    if (row.graded===false) return reject('Unconfirmed grade')
+    const tag = new RegExp('\\bpsa(?:\\s*[-:]?\\s*)(?:(?:gem\\s*(?:mint|mt)|mint|mt|nm-mt)\\s*)?' + t.grade.slice(4) + '(?![\\d.,/]|[a-z])')
+    const conflict = /\b(?:bgs|cgc|sgc|ksa|hga|gma|csg|tga|ars|pgs|bccg|bvg|ace|tag|beckett|ags|pca|mnt|gsg)(?:\b|\d)|\b(?:ungraded|raw|unmarked|black label|pristine|dna|cert only|label only|cracked|qualifi\w*|psa\s*auth|miss?cut)\b/
+    if (/\bpsa\s*(?:10|9)\s*(?:\+|9\.5\b)|\b(?:label|ready)\b|\b(?:psa\s*\d+)\s*\((?:of)\)/.test(context) || conflict.test(context) || negatedGrade.test(title) || row.rawCondition || row.grader && textKey(row.grader) !== 'psa' || row.grade != null && Number(row.grade) !== Number(t.grade.slice(4))) return reject('Other grader, qualifier or speculative grade')
+    const stated = [...context.matchAll(/\bpsa(?:\b|(?=\d))/g)]
+    if (stated.some((x,i)=> !tag.test(context.slice(x.index,stated[i+1]?.index)))) return reject('Other or ambiguous PSA grade')
+    if (!tag.test(title) && !(textKey(row.grader)==='psa' && Number(row.grade)===Number(t.grade.slice(4)))) problems.push('Missing exact PSA grade')
+  }
+  if (problems.length) return {...review(problems.join(' · ')),
+    canVerify:problems.every(p=>['Confirm English print','Missing raw condition'].includes(p))}
+  return {state:'match',reason:t.raw ? 'Inspect both sides and verify condition' : 'Check cert, label and slab against photos'}
+}
+
+
+
+
+const DAY = 86400000
+const quantile = (values,p) => {
+  const sorted = [...values].sort((a,b)=>a-b)
+  const i = (sorted.length - 1) * p, j = Math.floor(i)
+  return Math.round(sorted[j] + (sorted[Math.ceil(i)]-sorted[j]) * (i-j))
+}
+
+// One row = one completed, comparable single-card sale. No asking-price fallbacks.
+// Keep the selection auditable. Use item price alone as a conservative gross exit.
+function priceBook(t, book, now = Date.now()) {
+  if (!book || !Array.isArray(book.rows)) return {ready:false,issues:['No sales file'],n:0}
+  const reasons = {}, used = [], seen = new Set(), certs = new Set()
+  const skip = key => {reasons[key] = (reasons[key] || 0) + 1}
+  const stamp = Date.parse(book.asOf)
+  const issues = []
+  if (!Number.isFinite(stamp) || stamp > now || now-stamp > 3*DAY) issues.push('Refresh sales within 72 hours')
+  for (const row of book.rows) {
+    if (!row || typeof row.id !== 'string' || !row.id.trim()) {skip('Missing sale ID'); continue}
+    const date = Date.parse(row.date)
+    if (!Number.isFinite(date) || date > now || date > stamp || now-date >= 30*DAY) {skip('Outside window'); continue}
+    if (row.confirmed !== true || row.units !== 1 || row.estimated === true || row.currency !== 'CAD' ||
+        !Number.isFinite(row.amount) || row.amount < 0.01 || row.amount > 7500) {skip('Unconfirmed, converted, multi-unit or missing price'); continue}
+    // A manually reviewed sale can have no title. A title, when supplied,
+    // always goes through the same contradiction checks as an active listing.
+    const match = row.verifiedTarget===t.id && !row.title && row.checkedByUser===true
+      ? {state:'match'} : identify(t, row)
+    if (match.state !== 'match') {skip(match.reason); continue}
+    const id = row.id.trim()
+    if (seen.has(id) || (row.cert && certs.has(String(row.cert)))) {skip('Duplicate transaction or slab'); continue}
+    seen.add(id)
+    if (row.cert) certs.add(String(row.cert))
+    used.push({id, date, value:cents(row.amount)})
+  }
+  const n = used.length, days = new Set(used.map(x=>new Date(x.date).toISOString().slice(0,10))).size
+  if (n<5 || days<3) issues.push('Need five exact sales on at least three dates')
+  const recent = used.filter(x=>now-x.date < 7*DAY)
+  if (!recent.length) issues.push('No sale in seven days')
+  if (!n) return {n,days,ready:false,issues,reasons}
+  const values = used.map(x=>x.value)
+  const q1=quantile(values,0.25), q3=quantile(values,0.75), med=quantile(values,0.5)
+  const recentMed=recent.length>=3 ? quantile(recent.map(x=>x.value),0.5) : null
+  const market=Math.min(med,recentMed ?? med)
+  if ((q3-q1)/med > 0.30) issues.push('Wide spread. Recheck printings and condition.')
+  if (recentMed && recentMed < med*0.80) issues.push('Fast decline. Recheck the market.')
+  if (recent.length < 3 && Math.min(...recent.map(x=>x.value)) < med * 0.8) issues.push('Recent low sale needs review')
+  return {ready:!issues.length,issues,n,days,recent:recent.length,
+    market:dollars(market),low:dollars(Math.min(q1,market)),q25:dollars(q1),q75:dollars(q3),
+    median:dollars(med),week:recentMed == null ? null : dollars(recentMed),
+    newest:new Date(Math.max(...used.map(x=>x.date))).toISOString(),used:used.map(x=>x.id), reasons}
+}
+
+function safeListing(row) {
+  if (!row?.url || typeof row.id !== 'string' || !/^\d{6,20}$/.test(row.id)) return null
+  let u
+  try { u=new URL(row.url) } catch {return null}
+  if (u.protocol !== 'https:' || u.username || u.password || u.port) return null
+  if (row.venue === 'ebay' && /^(?:www\.)?ebay\.(ca|com)$/.test(u.hostname) &&
+    new RegExp('^/itm/(?:[^/]+/)?'+row.id+'/?$').test(u.pathname)) return 'https://www.ebay.ca/itm/'+row.id
+  if (row.venue === 'toronto' && /^(?:www\.|m\.)?facebook\.com$/.test(u.hostname) &&
+    u.pathname.replace(/\/$/,'') === '/marketplace/item/'+row.id) return 'https://www.facebook.com/marketplace/item/'+row.id+'/'
+  return null
+}
+
+
+
+const channels = {
+  hosted:'uBuyFirst',native:'eBay saved search',local:'Facebook Marketplace',
+  radar:'Card Radar',other:'Other alert service',audit:'Manual search'
+}
+
+// Never retain a pasted tracking token, user identity or referral link.
+function cleanLink(value) {
+  const u=String(value || '').trim()
+  let path
+  try { path=new URL(u).pathname } catch {throw Error('Paste a full eBay or Marketplace listing link.')}
+  const id=path.match(/\/(\d{6,20})\/?$/)?.[1]
+  for(const venue of ['ebay','toronto']){
+    const url=safeListing({url:u,id,venue})
+    if(url) return {url,venue}
+  }
+  throw Error('Use the full eBay item or Facebook Marketplace item URL, without a shortener.')
+}
+
+function pilotKey(r) {return r.channel+'|'+r.url}
+
+function validateObservation(r,watches,now=Date.now()){
+  const {url,venue}=cleanLink(r.url)
+  if(!Object.hasOwn(channels,r.channel) || !watches.some(w=>w.id===r.watch)) throw Error('Choose a source and a watch.')
+  if((venue!=='ebay' && ['native','hosted'].includes(r.channel)) || (venue==='ebay' && r.channel==='local')) throw Error('Source and link are for different marketplaces.')
+  if(!['yes','gone','unsure'].includes(r.live) || !['exact','wrong','unsure'].includes(r.identity)) throw Error('Check availability and identity.')
+  const at=(x,required=false)=>{
+    if(x==null && !required) return null
+    if(!Number.isSafeInteger(x) || x<Date.UTC(2000,0,1) || x>now) throw Error('Use valid past times.')
+    return x
+  }
+  const opened=at(r.opened,true),received=at(r.received),posted=at(r.posted)
+  if(received!=null && (received>opened || r.channel==='audit') || posted!=null && posted>(received??opened)) throw Error('Check the order of posting, receipt and opening.')
+  const confirmed=r.confirmed===true
+  if(confirmed && (typeof r.pass!=='boolean' || !Number.isFinite(r.net) || !Number.isFinite(r.cost) || !(r.cost>0))) throw Error('Check the price calculation first.')
+  return {url,channel:r.channel,watch:r.watch,live:r.live,identity:r.identity,opened,received,posted,confirmed,
+    pass:confirmed?r.pass:null,net:confirmed?r.net:null,cost:confirmed?r.cost:null}
+}
+
+function pilotSummary(entries) {
+  const seen=new Set(),groups=new Map(),links=new Map()
+  for (const r of entries) {
+    if(seen.has(pilotKey(r))) throw Error('The same source and listing appear more than once.')
+    seen.add(pilotKey(r))
+    if(!groups.has(r.channel)) groups.set(r.channel,[])
+    groups.get(r.channel).push(r)
+    if(!links.has(r.url)) links.set(r.url,[])
+    links.get(r.url).push(r)
+  }
+  const viable = r=>r.identity==='exact' && r.live==='yes' && r.confirmed && r.pass
+  const median=xs=>{
+    xs.sort((a,b)=>a-b)
+    const n=xs.length
+    return {n,seconds:n?Math.round((xs[Math.floor((n-1)/2)]+xs[Math.floor(n/2)])/2000):null}
+  }
+  const pairs=[...links.values()].map(list=>list.filter(r=>r.received!=null)).filter(list=>list.length>1)
+  const bySource=[...groups].map(([channel,rows])=>{
+    const paired=pairs.filter(list=>list.some(r=>r.channel===channel))
+    const first=paired.filter(list=>list.every(r=>r.channel===channel || r.received>list.find(a=>a.channel===channel).received)).length
+    return {channel,n:rows.length,live:rows.filter(r=>r.live==='yes').length,availabilityKnown:rows.filter(r=>r.live!=='unsure').length,
+      exact:rows.filter(r=>r.identity==='exact').length,identityKnown:rows.filter(r=>r.identity!=='unsure').length,
+      viable:rows.filter(viable).length,first,paired:paired.length,
+      latency:median(rows.filter(r=>r.posted!=null && r.received!=null).map(r=>r.received-r.posted)),
+      reaction:median(rows.filter(r=>r.received!=null).map(r=>r.opened-r.received))}
+  })
+  return {unique:links.size,viable:[...links.values()].filter(list=>list.some(viable)).length,
+    manualOnly:[...links.values()].filter(list=>list.length===1 && list[0].channel==='audit' && viable(list[0])).length,bySource}
+}
+
+// Public samples are fictional practice amounts. No third-party price feed is bundled.
+const sampleAmounts = {
+  matthews:[[150,325],[225,450],[450,900]],
+  bedard:[[115,250],[145,300],[350,700]],
+  celebrini:[[200,425],[280,550],[920,1800]],
+  mcdavid:[[650,1200],[900,1650],[2600,5000]],
+  makar:[[160,350],[200,400],[400,875]],
+  marner:[[45,110],[80,175],[150,325]],
+  zard:[[180,400],[210,450],[750,1500]],
+  pikachu:[[35,70],[60,120],[275,550]]
+}
+const skater=(id,name,year,series,num,city,jersey,tint,shade)=>{
+  const season=year+'–'+String(year+1).slice(2)
+  const surname=name.split(' ').at(-1)
+  return {id,name,year,season,series,city,jersey,tint,shade,number:String(num),kind:'hockey',
+    family:id,set:season+' Upper Deck Series '+series,subset:'Young Guns',edition:'Base',
+    query:surname+' '+num,facebook:surname+' Young Guns '+num,
+    source:'https://www.sportscardspro.com/game/hockey-cards-'+year+'-upper-deck/'+name.toLowerCase().replaceAll(' ','-')+'-'+num,
+    check:'Look for '+season+' Upper Deck Series '+series+' Young Guns #'+num+'. Check both sides for a serial stamp, parallel finish, oversized stock or a reprint.'}
+}
+const tcg=(id,name,n,edition,tint,shade)=>({id,name,year:2023,season:'2023',city:'English',jersey:n,
+  tint,shade,number:n+'/165',kind:'pokemon',family:id,set:'2023 Pokémon 151',subset:edition,edition:'English',
+  query:name+' '+n,facebook:name+' 151 '+n,source:'https://tcgquery.com/pokemon/cards/151/'+name.toLowerCase().replaceAll(' ','-')+'-'+n,
+  check:'Confirm English 151, '+n+'/165, '+edition+' and the foil finish. Check for a different language, replica, jumbo or lot.'})
+const players=[
+  skater('matthews','Auston Matthews',2016,1,201,'Toronto',34,'#3675ff','#1039a4'),
+  skater('bedard','Connor Bedard',2023,2,451,'Chicago',98,'#fc4256','#991125'),
+  skater('celebrini','Macklin Celebrini',2024,2,451,'San Jose',71,'#19ccce','#00636a'),
+  skater('mcdavid','Connor McDavid',2015,1,201,'Edmonton',97,'#fc8142','#b13a0b'),
+  skater('makar','Cale Makar',2019,2,493,'Colorado',8,'#c24477','#661e49'),
+  skater('marner','Mitch Marner',2016,2,468,'Toronto',16,'#68a6ff','#294b9e'),
+  tcg('zard','Charizard ex','199','Special Illustration Rare','#ff9067','#962e19'),
+  tcg('pikachu','Pikachu','173','Illustration Rare','#ffd555','#9d6a03')
+]
+const grades=['nm','psa9','psa10']
+const gradeNames=['Raw · NM','PSA 9','PSA 10']
+function choiceFor(family,index){
+  const p=players.find(w=>w.id===family)
+  if(!p||!Number.isInteger(index)||!grades[index]) throw Error('Select a card and condition.')
+  const [ask,market]=sampleAmounts[family][index]
+  return {...p,id:p.id+'-'+grades[index],sampleAsk:ask,sampleMarket:market,
+    raw:index===0,key:grades[index],grade:index===0?'NM':gradeNames[index],gradeName:gradeNames[index],index}
+}
+const watches=players.flatMap(p=>grades.map((k,i)=>choiceFor(p.id,i)))
+function createCustom({name,set,number,gradeName,raw,market,ask}){
+  const clean=(s,n)=>typeof s==='string'&&s.trim().length>0&&s.trim().length<=n&&!/[\u0000-\u001f\u007f<>]/u.test(s)
+  if(!clean(name,46)||!clean(set,70)||!clean(number,18)||!clean(gradeName,26)||typeof raw!=='boolean') throw Error('Enter the card name, set, number and condition.')
+  if(![market,ask].every(v=>Number.isFinite(v)&&v>0&&v<=1e6)) throw Error('Use positive CAD amounts below one million.')
+  name=name.trim();set=set.trim();number=number.trim().replace(/^#/,'');gradeName=gradeName.trim()
+  if(!number) throw Error('Enter the collector number.')
+  const key=JSON.stringify([name,set,number,gradeName,raw]).normalize('NFKC').toLowerCase()
+  const query=[name,number,set].join(' ')
+  return {id:'own-'+encodeURIComponent(key),kind:'own',family:'own',name,set,number,gradeName,raw,grade:gradeName,
+    sampleMarket:market,sampleAsk:ask,subset:'Custom card',edition:gradeName,query,facebook:query,tint:'#99c77d',shade:'#385239',
+    check:'Verify the full set, number, edition and condition against the photos. Custom cards require manual matching.'}
+}
+function ownLinks(t,online,local){
+  const query=t.query+(t.raw?' -psa -bgs -cgc':' '+t.gradeName)
+  const ebay=new URLSearchParams({_nkw:query,LH_BIN:'1',_sop:'10'})
+  if(online!=null) ebay.set('_udhi',online.toFixed(2))
+  const fb=new URLSearchParams({query:t.facebook+(t.raw?'':' '+t.gradeName),sortBy:'creation_time_descend'})
+  if(local!=null) fb.set('maxPrice',String(Math.floor(local)))
+  return {ebay:'https://www.ebay.ca/sch/i.html?'+ebay,facebook:'https://www.facebook.com/marketplace/toronto/search/?'+fb,
+    sold:'https://www.ebay.ca/sch/i.html?'+new URLSearchParams({_nkw:query,LH_Complete:'1',LH_Sold:'1',_sop:'13'})}
+}
+
+
+
+
+
+const siteUrl='https://jamie-levinson.github.io/card-radar/'
+const optionNames=['minNet','minRoiPct','minDiscountPct','budget','shipping','pickup','extra','rawHaircutPct','slabHaircutPct','reservePct','postage','packing','feePct','buyTaxPct','buyerTaxPct','feeTaxPct','cashOffer','cashTravel']
+function numberIn(value,min=0,max=1000000){
+  if(typeof value==='string' && !/^(?:\d+\.?\d{0,2}|\.\d{1,2})$/.test(value.trim())) throw Error('Enter a valid amount with up to two decimals.')
+  const n=typeof value==='string'?Number(value):value
+  if(!Number.isFinite(n)||n<min||n>max||Math.abs(n*100-Math.round(n*100))>1e-6) throw Error('Check the amounts and percentages.')
+  return n
+}
+function cleanOptions(x){
+  const out=Object.fromEntries(optionNames.map(k=>[k,numberIn(x[k],0,k==='minRoiPct'?1000:k.endsWith('Pct')?100:1e6)]))
+  checkSettings(out)
+  return out
+}
+function calculateDeal(d){
+  const {t,market,ask,route,exit,low,options}=d
+  const settings=route==='final'?{...options,shipping:0,buyTaxPct:0,extra:0}:options
+  return quote({market,raw:t.raw,settings,route:route==='final'?'ebay':route,exit,ask,low})
+}
+function findRoutes(d){
+  const online=calculateDeal({...d,route:'ebay'}),local=calculateDeal({...d,route:'pickup'})
+  const urls=(d.t.kind==='own'?ownLinks:searches)(d.t,online.maxItem,local.maxItem)
+  return {online,local,urls,query:new URL(urls.ebay).searchParams.get('_nkw')}
+}
+// A link transports a fixed version of all assumptions needed to reconstruct
+// the calculation. It never contains a private sale, alert receipt or title.
+function encodeDeal(d,listing=''){
+  const p=new URLSearchParams({v:'1',card:d.t.kind==='own'?'own':d.t.id,ask:String(d.ask),market:String(d.market),buy:d.route,sell:d.exit})
+  if(d.t.kind==='own'){
+    const {name,set,number,gradeName,raw}=d.t
+    p.set('custom',JSON.stringify([name,set,number,gradeName,raw]))
+  }
+  const opts=cleanOptions(d.options)
+  if(d.exit!=='cash') {opts.cashOffer=0;opts.cashTravel=0}
+  p.set('costs',optionNames.map(k=>opts[k]).join(','))
+  if(d.askExample || d.marketExample) p.set('example',(d.askExample?'a':'')+(d.marketExample?'m':''))
+  if(d.low!=null) p.set('low',String(d.low))
+  if(listing) p.set('listing',cleanLink(listing).url)
+  if(d.verdict && d.verdict!=='match') p.set('review','1')
+  return p.toString()
+}
+function decodeDeal(input){
+  if(typeof input!=='string'||input.length>5000) throw Error('Invalid deal link.')
+  const p=new URLSearchParams(input)
+  const ask=numberIn(p.get('ask'),.01),market=numberIn(p.get('market'),.01),route=p.get('buy'),exit=p.get('sell')
+  if(p.get('v')!=='1'||!['pickup','ebay','final'].includes(route)||!['ebay','cash'].includes(exit)) throw Error('Unknown deal format.')
+  let t=watches.find(x=>x.id===p.get('card'))
+  if(p.get('card')==='own'){
+    const fields=JSON.parse(p.get('custom'))
+    if(!Array.isArray(fields)||fields.length!==5) throw Error('Missing card details.')
+    const [name,set,number,gradeName,raw]=fields
+    t=createCustom({name,set,number,gradeName,raw,market,ask})
+  }
+  if(!t) throw Error('Unknown card.')
+  const parts=(p.get('costs')||'').split(',')
+  if(parts.length!==optionNames.length) throw Error('Check the attached costs.')
+  const options=cleanOptions(Object.fromEntries(optionNames.map((key,i)=>[key,parts[i]])))
+  const listing=p.has('listing')?cleanLink(p.get('listing')).url:''
+  const low=p.has('low')?numberIn(p.get('low'),.01,market):null
+  const example=p.get('example')||''
+  const d={t,market,ask,options,route,exit,low,askExample:example.includes('a'),marketExample:example.includes('m'),listing,verdict:p.get('review')==='1'?'review':null}
+  calculateDeal(d)
+  return d
+}
+
+const artPaths={
+  matthews:[500,604,'M0 530 85 479 87 454 81 430 59 390 40 355 35 333 40 312 62 280 102 240 129 221 Q129 197 158 180 Q196 142 266 155 L275 153 275 134 Q245 116 272 117 L275 100 269 97 Q266 44 300 33 Q349 26 370 47 L389 92 392 141 379 142 369 166 356 185 375 198 Q418 211 404 282 L395 336 384 360 393 375 386 401 407 466 424 463 417 487 445 501 458 540 500 552 500 567 453 565 442 582 394 585 368 562 321 559 324 605 88 605 88 510 0 551Z'],
+  bedard:[500,666,'M0 61 10 59 126 209 143 206 145 178 143 155 145 118 151 104 Q159 35 217 38 L254 40 Q295 44 303 108 L300 121 310 153 302 188 287 203 301 211 Q421 198 448 250 L500 345 500 560 470 666 0 666 0 495 13 433 46 398 51 350 Q42 307 69 288 L97 272 115 237 0 84Z'],
+  celebrini:[1179,1663,'M0 829 116 797 242 739 356 718 465 747 491 714 545 653 503 586 Q484 458 623 408 Q786 377 875 484 L892 530 905 576 894 612 921 628 900 738 853 736 840 790 815 823 799 850 753 892 693 890 682 943 Q803 990 811 1076 L788 1220 758 1497 828 1663 0 1663Z'],
+  mcdavid:[500,625,'M0 218 60 183 156 161 205 183 220 161 213 132 225 78 Q255 15 342 34 Q421 43 400 162 L398 197 378 239 311 295 403 343 486 419 500 452 500 625 0 625Z'],
+  marner:[500,750,'M0 416 154 392 204 391 179 328 156 307 156 243 166 241 156 202 Q163 82 268 70 Q397 81 400 230 L409 237 401 324 380 329 363 379 410 383 500 461 500 750 0 750Z'],
+  makar:[500,563,'M0 563 3 456 22 410 44 355 74 309 95 239 Q142 185 225 177 L235 150 215 125 Q191 25 273 12 Q338 9 361 49 L370 55 378 99 385 134 377 153 351 160 345 180 Q411 186 437 309 L445 408 459 496 486 530 478 564Z']
+}
+const symbols={
+ cards:'<path d="M5 18 2.5 5.7A2 2 0 0 1 4.1 3.3L14 1.6"/><rect x="8" y="5" width="13" height="17" rx="2.5"/><path d="m11.5 16 2.8-3 2 1.7 2.2-3.5"/>',
+ arrow:'<path d="m6 9 6 6 6-6"/>',
+ share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4m0 11-7-4"/>',
+ bell:'<path d="M18.3 8a6.3 6.3 0 1 0-12.6 0c0 5-1.7 7.2-2.7 9h18c-1-1.8-2.7-4-2.7-9ZM10 20.5a2.4 2.4 0 0 0 4 0"/>',
+ star:'<path d="m12 2.3 3 6.3 7 1-5.1 4.9 1.2 7-6.1-3.4-6.1 3.4 1.2-7L2 9.6l7-1Z"/>',
+ check:'<path d="m4.5 12 5 5 10-10"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',
+ info:'<circle cx="12" cy="12" r="9.25"/><path d="M12 16v-4.5M12 8h.01"/>',
+ tune:'<path d="M3 6h10m4 0h4M3 12h3m4 0h11M3 18h11m4 0h3"/><circle cx="15" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/>',
+ pin:'<path d="M20 10c0 5.1-8 12-8 12S4 15.1 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>',
+ search:'<circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/>',
+ reset:'<path d="M4 10a8.2 8.2 0 1 1 1.3 7M4 4v6h6"/>',
+ calc:'<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.1M12 12h.1m3.9 0h.1M8 16.5h.1M12 16.5h.1M16 16.5h.1"/>',
+ copy:'<rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-9a2 2 0 0 0-2 2v9A1.5 1.5 0 0 0 4 15h1"/>',
+ edit:'<path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1 1-6Z M14 5l5 5"/>',
+ plus:'<path d="M4.5 12h15M12 4.5v15"/>',minus:'<path d="M4 12h16"/>',
+ filter:'<path d="M3 6h6m4 0h8M3 18h11m4 0h3"/><circle cx="11" cy="6" r="2.5"/><circle cx="16" cy="18" r="2.5"/>',
+ timer:'<circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/>',
+ shield:'<path d="M12 2 4 5v6.5q.6 6 8 10 7.4-4 8-10V5z"/><path d="m8 11 3 3 5-5"/>',
+ bag:'<rect x="3" y="7.5" width="18" height="14" rx="3"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/>',
+ list:'<path d="M9 6h12M9 12h12M9 18h12M3 6h.5M3 12h.5M3 18h.5"/>',
+ link:'<path d="m9.2 14.8 5.6-5.6m-8 .5L4 12.5a5 5 0 0 0 7.1 7.1l2.8-2.8m-3.8-9.6 2.8-2.8A5 5 0 0 1 20 11.5l-2.8 2.8"/>',
+ store:'<path d="M4 13v8h16v-8M2 9l3-6h14l3 6a3.33 3.33 0 0 1-6.66 0 3.33 3.33 0 0 1-6.66 0A3.33 3.33 0 0 1 2 9Zm7 12v-6h6v6"/>',
+ file:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h3"/>',
+ dot:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5m0 4h.01"/>',
+ coins:'<circle cx="9" cy="9" r="7"/><path d="M7 11h3a1 1 0 1 0 0-2H8a1 1 0 1 1 0-2h3M9 5v2m0 4v2m9-5a7 7 0 1 1-10 10"/>'
+}
+function icon(id,size=18){return '<svg class="ico i-'+id+'" width="'+size+'" height="'+size+'" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">'+symbols[id]+'</svg>'}
+function art(t){
+  const pic=artPaths[t.family]
+  const style='--team:'+t.tint+';--darkteam:'+t.shade
+  const el=pic?'<span class="num">'+t.jersey+'</span><img alt="" draggable="false" width="'+pic[0]+'" height="'+pic[1]+'" src="'+photoSrc(t.family)+'" style="clip-path:url(#shape-'+t.family+')" />':
+    '<div class="token '+t.family+'">'+(t.family==='own'?icon('cards',100):'<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">'+(t.family==='zard'?'<path d="M48 2Q50 35 70 41L68 19Q113 74 62 94Q78 73 47 47Q53 68 39 74L36 61Q24 76 35 94Q-8 77 27 40Q32 46 32 51Q51 30 48 2Z"/>':'<path d="M43 5h43L55 41h25L19 96l18-42H12Z"/>')+'</svg>')+'</div>'
+  return '<span class="art '+t.family+'" style="'+style+'"><span class="hatch"></span><span class="blade"></span>'+el+'</span>'
+}
+function placeIcons(){
+  document.querySelectorAll('[data-ico]').forEach(el=>el.innerHTML=icon(el.dataset.ico,el.dataset.size||18))
+  document.getElementById('clipping').innerHTML='<defs>'+Object.entries(artPaths).map(([key,[width,height,path]])=>'<clipPath id="shape-'+key+'" clipPathUnits="objectBoundingBox"><path d="'+path+'" transform="scale('+1/width+' '+1/height+')"/></clipPath>').join('')+'</defs>'
+}
+
+const $=id=>document.getElementById(id)
+const all=(selector,root=document)=>[...root.querySelectorAll(selector)]
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const text=(id,value)=>{$(id).textContent=value}
+const html=(id,value)=>{$(id).innerHTML=value}
+const show=(id,yes=true)=>{$(id).hidden=!yes}
+const val=id=>$(id).value
+const change=(id,fn)=>$(id).addEventListener('change',fn)
+const click=(id,fn)=>$(id).addEventListener('click',fn)
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
+const jump=where=>where.scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'})
+const external=(url,label,cls='')=>'<a class="'+cls+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>'
+const linkRow=(url,label,description,ico)=>external(url,icon(ico,21)+'<span><b>'+esc(label)+'</b><small>'+esc(description)+'</small></span>'+icon('link',17),'linkRow')
+const selectOptions=(list,value)=>list.map(([k,n])=>'<option value="'+esc(k)+'" '+(value===k?'selected':'')+'>'+esc(n)+'</option>').join('')
+const selectBox=(id,label,choices,value)=>'<label>'+esc(label)+'<span class="select"><select id="'+id+'">'+selectOptions(choices,value)+'</select><span data-ico="arrow">'+icon('arrow',17)+'</span></span></label>'
+const numberBox=(id,label,v,unit='$',min=0,max=1000000)=>'<label>'+esc(label)+'<span class="currency small">'+(unit==='$'?'<span>$</span>':'')+'<input type="number" step=".01" min="'+min+'" max="'+max+'" inputmode="decimal" required id="'+id+'" value="'+esc(v)+'">'+(unit==='%'?'<span>%</span>':'')+'</span></label>'
+const inputBox=(id,label,v='',max=80,placeholder='')=>'<label>'+esc(label)+'<input id="'+id+'" value="'+esc(v)+'" maxlength="'+max+'" placeholder="'+esc(placeholder)+'" required></label>'
+const amountRow=(name,amount)=>'<div class="moneyRow"><span>'+esc(name)+'</span><b>'+cad(amount)+'</b></div>'
+const signed=n=>(n>0?'+':'')+cad(n)
+const pct=n=>Number(n.toFixed(1)).toLocaleString('en-CA',{maximumFractionDigits:1})+'%'
+const pressed=(b,yes)=>b.setAttribute('aria-pressed',String(yes))
+const settingKey='cr-ice1-'
+let warned=false,toastTimer
+function toast(message){
+  text('toasts',message);$('toasts').classList.add('visible')
+  clearTimeout(toastTimer)
+  toastTimer=setTimeout(()=>$('toasts').classList.remove('visible'),3100)
+}
+function readLocal(k,fallback){
+  try{return JSON.parse(localStorage.getItem(settingKey+k))??fallback}catch{return fallback}
+}
+function writeLocal(k,v){
+  try{localStorage.setItem(settingKey+k,JSON.stringify(v));return true}
+  catch{warned=true;toast('Browser storage is unavailable. Changes last until you close the page.');return false}
+}
+function openSheet(title,body,cls=''){
+  text('dialogTitle',title);html('sheetBody',body+'<p id="sheetError" role="alert" hidden></p>')
+  $('sheet').className=cls
+  if(!$('sheet').open) $('sheet').showModal()
+  document.body.classList.add('modal')
+  $('sheet').scrollTop=0
+}
+function closeSheet(){if($('sheet').open) $('sheet').close()}
+function errorMsg(e){
+  text('sheetError',e?.message||'Check your entry and try again.');show('sheetError')
+  $('sheetError').scrollIntoView({block:'nearest'})
+}
+function submit(id,fn){
+  $(id).addEventListener('submit',e=>{e.preventDefault();try{fn()}catch(err){errorMsg(err)}})
+}
+function safeSettings(){
+  try{return cleanOptions(readLocal('defaults',defaults))}catch{return {...defaults}}
+}
+let options=safeSettings(), active=watches[0], page='deal',exitRoute='ebay',askExample=true,marketExample=true
+let titleCheck=null,checkTitle='',linkedListing='',shared=false,low=null,book=null,latest=null,current=null
+let sessionSettings={...options}
+let resultVisible=false
+function getSaved(){
+  const entries=readLocal('saved',[])
+  if(!Array.isArray(entries)) return []
+  return entries.flatMap(item=>{
+    try{
+      const d=decodeDeal(item.encoded)
+      return [{d,encoded:item.encoded,savedAt:new Date(item.savedAt).toISOString()}]
+    }catch{return []}
+  })
+}
+const saved=getSaved()
+function updateStar(){
+  const yes=saved.some(item=>item.d.t.id===active.id)
+  const label=yes?'Manage saved card':'Add to watchlist'
+  $('save').setAttribute('aria-label',label);$('save').title=label
+  pressed($('save'),yes)
+  show('savedCount',saved.length>0);text('savedCount',saved.length)
+}
+function currentDeal(){
+  const ask=Number(val('ask')),market=Number(val('market')),route=val('route')
+  if(!val('ask')||!$('ask').validity.valid||ask<=0) throw Error('Enter a positive asking price in Canadian dollars.')
+  if(!val('market')||!$('market').validity.valid||market<=0) throw Error('Enter the value of a comparable card in Canadian dollars.')
+  if(route!=='final'){
+    if(!val('travel')||!$('travel').validity.valid) throw Error('Enter the delivery or trip cost. Use 0 if it’s free.')
+    options[route==='pickup'?'pickup':'shipping']=numberIn(val('travel'))
+  }
+  if(exitRoute==='cash'){
+    if(!val('offer')||!$('offer').validity.valid) throw Error('Enter the confirmed amount someone will pay for this exact card.')
+    options.cashOffer=numberIn(val('offer'),.01)
+    options.cashTravel=numberIn(val('cashTrip'))
+  }
+  if(book && !priceBook(active,book).ready) throw Error('Refresh recent sales or enter a new market value.')
+  return {t:active,market,ask,route,options:{...options},exit:exitRoute,low,askExample,marketExample,listing:linkedListing,verdict:titleCheck?.state||null}
+}
+function paintHeader(){
+  html('picture',art(active))
+  const hockey=active.kind==='hockey'
+  const parts=active.name.split(' ')
+  $('playerName').classList.toggle('single',!hockey)
+  html('playerName',hockey?'<b>'+esc(parts[0])+'</b>'+esc(parts.slice(1).join(' ')):esc(active.name))
+  text('setName',hockey?active.season+' Upper Deck · Series '+active.series:active.set)
+  text('setNumber',active.kind==='own'?'#'+active.number+' · '+active.gradeName:active.subset+' · #'+active.number+' · '+active.edition)
+  html('grade',active.kind==='own'?'<button id="customEdit" type="button">'+esc(active.gradeName)+icon('edit',15)+'</button>':gradeNames.map((name,i)=>'<button type="button" data-grade="'+i+'" aria-pressed="'+(active.index===i)+'" title="'+(i===0?'Raw, near mint':name)+'">'+name+'</button>').join(''))
+  if(active.kind==='own') click('customEdit',()=>picker('own',true))
+  all('#grade [data-grade]').forEach(button=>button.onclick=()=>{
+    const i=Number(button.dataset.grade)
+    if(active.index===i) return
+    choose(choiceFor(active.family,i),false)
+    $('grade').children[i].focus({preventScroll:true})
+  })
+  updateStar()
+  const cards=players.filter(p=>p.kind==='hockey' && p.id!==active.family).slice(0,5)
+  html('shelf',cards.map(p=>'<button class="tile" data-player="'+p.id+'"><span class="tilePic">'+art(p)+'</span><span class="tileBody"><b>'+esc(p.name)+'</b><small>'+p.season+' · Young Guns #'+p.number+'</small></span></button>').join(''))
+  all('#shelf button').forEach(b=>b.onclick=()=>choose(choiceFor(b.dataset.player,active.index??0)))
+}
+function resetTitle(){
+  titleCheck=null;checkTitle='';linkedListing=''
+}
+function syncBuy(){
+  const route=val('route')
+  show('checkoutNote',route==='final');show('travelLabel',route!=='final')
+  text('askLabel',route==='final'?'Checkout total':'Asking price')
+  $('ask').setAttribute('aria-label',route==='final'?'Checkout total in CAD':'Asking price in CAD')
+  text('travelName',route==='pickup'?'Trip cost':'Shipping')
+  $('travel').value=route==='pickup'?options.pickup:options.shipping
+}
+function syncSell(){
+  all('#exit button').forEach(b=>pressed(b,b.dataset.exit===exitRoute))
+  show('cashFields',exitRoute==='cash');$('offer').value=options.cashOffer||'';$('cashTrip').value=options.cashTravel
+}
+function removeShare(){
+  shared=false
+  if(location.hash.startsWith('#deal?')){
+    try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
+  }
+}
+function clearLinked(){
+  removeShare();resetTitle();options.cashOffer=0;options.cashTravel=0;exitRoute='ebay'
+}
+function choose(t,scroll=true){
+  clearLinked()
+  active=t;low=null;book=null
+  askExample=marketExample=t.kind!=='own'
+  $('ask').value=t.sampleAsk;$('market').value=t.sampleMarket
+  if(val('route')==='final') $('route').value='pickup'
+  syncBuy();syncSell();paintHeader();calc();closeSheet()
+  if(scroll) navigate('deal')
+}
+function loadDeal(d,fromLink=false){
+  resetTitle();book=null;shared=fromLink;active=d.t;options={...d.options};exitRoute=d.exit
+  if(d.verdict && d.verdict!=='match') titleCheck={state:'review',reason:'Recheck the listing details before relying on these numbers.'}
+  linkedListing=d.listing;low=d.low;askExample=d.askExample;marketExample=d.marketExample
+  $('ask').value=d.ask;$('market').value=d.market;$('route').value=d.route
+  syncBuy();syncSell();paintHeader();calc()
+}
+function paintInfo(){
+  const sample=askExample && marketExample?'Example prices. Enter yours in CAD.':askExample?'Example asking price. Enter the seller’s price.':marketExample?'Example market value. Check actual sales before buying.':book?book.rows.length+' sales you checked · CAD':low!=null?'Custom sales estimate · CAD. Recheck prices.':'Your prices · Canadian dollars'
+  html('sample',icon(askExample||marketExample?'info':'coins',15)+'<span>'+esc(sample)+'</span>')
+  text('verifyText',active.kind==='own'?'Review card details':'Check listing title')
+  text('matchMark',titleCheck?({match:'Title matches',review:'Needs review',reject:'Conflict'})[titleCheck.state]:'')
+  $('matchMark').className=titleCheck?.state||''
+  show('shared',shared||!!linkedListing)
+  if(shared||linkedListing) html('shared',icon('share',17)+'<span>'+(shared?'Shared calculation. Check the prices and costs.':'Listing attached to this deal.')+'</span>'+(linkedListing?external(linkedListing,'Open listing'):''))
+}
+function calc(){
+  paintInfo()
+  try{
+    const d=currentDeal(), q=calculateDeal(d)
+    current=d;latest=q;show('calcView');show('invalid',false);renderResult(d,q)
+  }catch(e){
+    current=null;latest=null
+    show('calcView',false);show('invalid')
+    html('invalid','<h2>Check your inputs</h2><p>'+esc(e.message)+'</p><button id="invalidCosts" class="plain">Review costs and targets</button>');click('invalidCosts',settingsSheet)
+  }
+  mobileBar()
+}
+function renderResult(d,q){
+  const s=d.options, cash=d.exit==='cash', final=d.route==='final', pickup=d.route==='pickup'
+  const diff=Math.round(100*(d.ask-q.maxItem))/100
+  const blocked=titleCheck && titleCheck.state!=='match'
+  const label=blocked?(titleCheck.state==='reject'?'Check identity':'Review listing'):q.pass?'Meets targets':q.profit<0?'At a loss':q.maxItem==null?'No margin':'Above limit'
+  $('result').className='panel output'+(q.profit<0||titleCheck?.state==='reject'?' loss':!q.pass||blocked?' closeCall':'')
+  html('pill',icon(blocked?'shield':q.pass?'check':'info',15)+label)
+  text('profitLabel',d.askExample||d.marketExample?'Example profit':'Estimated profit')
+  text('quickLabel',d.askExample||d.marketExample?'Example profit':'Est. profit')
+  text('profit',signed(q.profit));text('roi',pct(q.roi)+' ROI')
+  text('cap',cad(q.maxItem));text('total',cad(q.landed));text('discount',pct(Math.abs(q.discount)))
+  text('discLabel',q.discount<0?'Over market':'Below market')
+  text('capLabel',final?'Max total':'Max offer')
+  text('quickProfit',signed(q.profit));text('quickCap',cad(q.maxItem));text('miniCapTitle',final?'Max total':'Max offer')
+  $('mobileSummary').style.setProperty('--signal',q.profit<0||titleCheck?.state==='reject'?'var(--pink)':!q.pass||blocked?'var(--amber)':'var(--lime)')
+  const scale=Math.max(q.maxItem*1.28,d.ask*1.05)
+  $('fill').style.width=(100*d.ask/scale)+'%';$('tick').style.left=(100*q.maxItem/scale)+'%'
+  show('tick',q.maxItem!=null)
+  const capName=final?'checkout limit':'max offer'
+  const explanation=q.maxItem==null?'No positive offer meets your targets.':diff===0?'Right at your '+capName+'.':'<b>'+cad(Math.abs(diff))+'</b> '+(diff>0?'above':'under')+' your '+capName+'.'
+  html('targetText',blocked?'<b>'+esc(titleCheck.reason)+'.</b> Check the card before buying.':explanation+' '+(q.maxItem!=null?'Limited by '+esc(q.binding.replace('ROI','return on cost'))+'.':'Review the resale amount and costs.'))
+  html('breakdown',amountRow(cash?'Firm cash offer':'Conservative resale',q.gross)+
+    (cash?amountRow('Selling costs',-q.dispatch||0):amountRow('eBay fees & tax',-(q.fee+q.feeTax))+amountRow('Shipping & supplies',-q.dispatch||0)+amountRow('Risk reserve ('+s.reservePct+'%)',-q.reserve||0))+
+    amountRow('Total purchase cost',-q.landed)+amountRow('Estimated profit',q.profit))
+  const how=cash?'We use the cash offer you entered after subtracting your costs. Confirm the quote is still open.':'We reduce the market value by '+(d.t.raw?s.rawHaircutPct:s.slabHaircutPct)+'% for a '+(d.t.raw?'raw':'graded')+' card'+(d.low!=null?', then use the lower of that amount and the sales estimate of '+cad(d.low):'')+'. The seller pays for shipping. Fees include '+s.feePct+'% on the sale and assumed '+s.buyerTaxPct+'% buyer tax, the order charge, and '+s.feeTaxPct+'% tax on the fee.'
+  const landed=final?'Your checkout total includes all buying costs.':cad(d.ask)+(pickup?' + '+cad(s.pickup)+' trip':' + '+cad(s.shipping)+' shipping + '+cad(q.inboundTax)+' tax')+(s.extra?' + '+cad(s.extra)+' extra costs':'')+' = '+cad(q.landed)+' paid in total.'
+  html('explainBody','<p>'+landed+' The discount compares the total cost with the market value.</p><p>'+how+'</p><p>To meet your targets you need '+cad(s.minNet)+' profit, '+s.minRoiPct+'% profit on the total cost and a '+s.minDiscountPct+'% discount'+(s.budget?', within a '+cad(s.budget)+' budget':'')+'. Break-even cost is '+cad(q.breakEven)+'.</p>'+(q.signature?'<p class="review">Allow for signature confirmation when shipping this sale.</p>':'')+'<p>Check the real fees, final checkout and condition. Estimates exclude income tax and the value of your time.</p>')
+}
+function mobileBar(){
+  show('mobileSummary',page==='deal' && !!latest && !resultVisible)
+}
+function navigate(where,scroll=true){
+  page=where
+  all('nav [data-page]').forEach(btn=>{
+    if(btn.dataset.page===page) btn.setAttribute('aria-current','page')
+    else btn.removeAttribute('aria-current')
+  })
+  ;['deal','saved','alerts'].forEach(name=>show(name,name===where))
+  if(page==='saved') renderWatchlist()
+  if(page==='alerts') renderAlerts()
+  if(page==='deal') calc()
+  document.title=({deal:'Hockey card deal checker',saved:'Watchlist',alerts:'Alerts'})[page]+' · Card Radar'
+  closeSheet()
+  mobileBar()
+  if(scroll) window.scrollTo({top:0,behavior:'instant'})
+}
+
+function badge(t){
+  return '<div class="badge"><span class="miniPic">'+art(t)+'</span><span><b>'+esc(t.name)+'</b><small>'+esc(t.set)+' · #'+esc(t.number)+' · '+esc(t.gradeName)+'</small></span></div>'
+}
+function picker(kind='hockey',edit=false){
+  const fromSaved=page==='saved'
+  openSheet(edit?'Edit card':fromSaved?'Add a card':'Change card',
+    '<div class="switch tabs" role="group" aria-label="Card type">'+[['hockey','Hockey'],['pokemon','Pokémon'],['own','Custom']].map(([id,n])=>'<button data-kind="'+id+'" aria-pressed="'+(kind===id)+'">'+n+'</button>').join('')+'</div><div id="pickContent"></div>','chooseSheet')
+  let index=active.index??0
+  function populate(){
+    all('[data-kind]').forEach(b=>pressed(b,b.dataset.kind===kind))
+    if(kind==='own'){
+      const t=edit&&active.kind==='own'?active:{}
+      html('pickContent','<form class="stack" id="customForm"><p>Enter a single card and its exact printing. Use Canadian dollars.</p>'+
+        inputBox('ownName','Player or card name',t.name,46,'Sidney Crosby')+
+        inputBox('ownSet','Season, set and edition',t.set,70,'2005–06 Upper Deck Young Guns base')+
+        '<div class="pair">'+inputBox('ownNumber','Card number',t.number,18,'201')+selectBox('ownType','Card type',[['raw','Raw'],['slab','Graded']],t.raw===false?'slab':'raw')+'</div>'+
+        inputBox('ownGrade','Condition or exact grade',t.gradeName,26,'Near mint, PSA 8, BGS 9.5…')+
+        '<div class="pair">'+numberBox('ownAsk','Asking price',t.id?val('ask'):'','$',.01)+numberBox('ownMarket','Market value',t.id?val('market'):'','$',.01)+'</div>'+
+        '<button class="mainButton">'+(fromSaved?'Save to watchlist':'Check this card')+'</button></form>')
+      submit('customForm',()=>{
+        const card=createCustom({name:val('ownName'),set:val('ownSet'),number:val('ownNumber'),gradeName:val('ownGrade'),raw:val('ownType')==='raw',market:numberIn(val('ownMarket'),.01),ask:numberIn(val('ownAsk'),.01)})
+        if(!/^\d/.test(card.number)&&!/[a-zA-Z]/.test(card.number)) throw Error('Enter a valid collector number.')
+        select(card)
+      })
+      return
+    }
+    html('pickContent','<div class="searchBar">'+icon('search')+'<input id="cardSearch" type="search" aria-label="Search for a card" placeholder="Search by name, season or number" autocomplete="off"></div>'+
+      '<div class="switch gradePicker">'+gradeNames.map((n,i)=>'<button data-variant="'+i+'" aria-pressed="'+(index===i)+'">'+n+'</button>').join('')+'</div><div id="playerList"></div><button class="plain w100" id="addCustom">'+icon('plus')+'Enter another card</button>')
+    const results=()=>{
+      const words=textKey(val('cardSearch')).replaceAll('#','').split(' ').filter(Boolean)
+      const shown=players.filter(p=>p.kind===kind && words.every(w=>textKey([p.name,p.set,p.subset,p.number,p.edition,p.city].join(' ')).includes(w)))
+      html('playerList',shown.map(p=>'<button class="playerRow" data-id="'+p.id+'"><span class="miniPic">'+art(p)+'</span><span class="rowName"><b>'+esc(p.name)+'</b><small>'+esc((p.season||'')+' · '+p.subset+' #'+p.number)+'</small></span>'+(active.family===p.id&&active.index===index?icon('check',18):'')+'</button>').join('')||'<p class="emptyResult">No matches in the starter set. Enter your own card below.</p>')
+      all('.playerRow').forEach(b=>b.onclick=()=>select(choiceFor(b.dataset.id,index)))
+    }
+    results()
+    $('cardSearch').oninput=results
+    all('[data-variant]').forEach(b=>b.onclick=()=>{
+      index=Number(b.dataset.variant)
+      all('[data-variant]').forEach(a=>pressed(a,a===b))
+      results()
+    })
+    click('addCustom',()=>{kind='own';populate()})
+  }
+  function select(t){
+    const pinned=saved.find(v=>v.d.t.id===t.id)
+    if(fromSaved && pinned){closeSheet();openSaved(pinned);return}
+    if(!fromSaved&&active.id===t.id&&kind!=='own'){closeSheet();return}
+    if(fromSaved){
+      const d={t,market:t.sampleMarket,ask:t.sampleAsk,route:'pickup',exit:'ebay',options:{...sessionSettings},askExample:t.kind!=='own',marketExample:t.kind!=='own'}
+      try{calculateDeal(d);saveSnapshot(d);closeSheet();renderWatchlist()}catch(e){errorMsg(e)}
+    }else if(page==='alerts'){choose(t,false);renderAlerts()}else choose(t)
+  }
+  all('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;edit=false;show('sheetError',false);populate()})
+  populate()
+}
+function settingsSheet(){
+  const item=(k,label)=>numberBox('opt_'+k,label,options[k],k.endsWith('Pct')?'%':'$',0,k==='minRoiPct'?1000:k.endsWith('Pct')?100:1000000)
+  const pair=(k,n,k2,n2)=>'<div class="pair">'+item(k,n)+item(k2,n2)+'</div>'
+  const group=(label,rows,open=false)=>'<details class="settingsGroup" '+(open?'open':'')+'><summary>'+label+icon('arrow',16)+'</summary><div class="stack">'+rows+'</div></details>'
+  openSheet('Costs & targets','<p>The offer limit uses all your targets. Set the budget to 0 for no spending cap.</p><form id="costForm" novalidate>'+
+    group('My targets',pair('minNet','Minimum profit','minRoiPct','Minimum ROI')+pair('minDiscountPct','Min. discount','budget','Total budget'),true)+
+    group('Buying costs',pair('shipping','eBay shipping','buyTaxPct','Purchase tax')+pair('pickup','Pickup trip','extra','Other costs')+'<p class="fine">Use Final checkout on the calculator if you already know the full total in CAD. This skips all four buying costs.</p>')+
+    group('Resale & risk',pair('rawHaircutPct','Raw price reduction','slabHaircutPct','Graded reduction')+pair('postage','Postage','packing','Supplies')+item('reservePct','Reserve for returns and other risks'))+
+    group('eBay selling fees',pair('feePct','Selling fee','buyerTaxPct','Buyer tax')+item('feeTaxPct','Tax on selling fees')+'<p class="fine">Assumes free shipping for the buyer and the standard order charge. Enter the rates for your account. '+external('https://www.ebay.ca/help/selling/fees-credits-invoices/selling-fees?id=4822','Check fees')+'</p>')+
+    '<label class="check"><input id="rememberCosts" type="checkbox" '+(shared?'':'checked')+'>Use these as my defaults on this browser</label>'+
+    '<div class="formButtons"><button type="button" id="defaultCosts" class="plain">Restore defaults</button><button class="mainButton">Apply changes</button></div></form>')
+  click('defaultCosts',()=>{for(const k of optionNames) if($('opt_'+k)) $('opt_'+k).value=defaults[k]})
+  submit('costForm',()=>{
+    const next={...options}
+    for(const k of optionNames){
+      const input=$('opt_'+k)
+      if(!input) continue
+      if(!input.validity.valid){input.closest('details').open=true;input.focus();input.reportValidity();return}
+      next[k]=Number(input.value)
+    }
+    options=cleanOptions(next)
+    if($('rememberCosts').checked){
+      sessionSettings={...options,cashOffer:0,cashTravel:0}
+      writeLocal('defaults',sessionSettings)
+    }
+    removeShare();syncBuy();calc();closeSheet()
+    if(page==='alerts') renderAlerts()
+    if(!warned) toast(page==='saved'?'New costs apply to new checks. Saved deals keep their original numbers.':'Costs and targets updated.')
+  })
+}
+function salesSheet(){
+  const links=(active.kind==='own'?ownLinks:searches)(active,null,null)
+  const lines=book?book.rows.map(r=>[r.date,r.amount.toFixed(2),r.id.replace(/^ebay:/,'')].join(', ')).join('\n'):''
+  openSheet('Check market value',
+    badge(active)+'<p>Compare recent completed sales for this exact card and condition. Use the actual item price in CAD before tax and shipping.</p>'+
+    '<div class="linkGroup">'+linkRow(links.sold,'eBay sold listings','Compare the printing, grade and sale date.','search')+
+    (active.source?linkRow(active.source,active.kind==='hockey'?'SportsCardsPro':'TCGQuery','Second opinion. Check the currency and condition.','list'):'')+'</div>'+
+    '<form class="stack" id="marketForm">'+numberBox('marketInput','Your market value in CAD',marketExample?'':val('market'),'$',.01)+
+    '<button class="mainButton">Use market value</button></form>'+
+    '<details id="salesDetails" class="settingsGroup"><summary>Calculate from individual sales'+icon('arrow',16)+'</summary><p>Use at least five different sales in the last 30 days, across three dates or more, with one this week. Exclude hidden offers, lots and repeated sales of the same slab. '+external('https://www.ebay.ca/sh/research','eBay Product Research')+' may show accepted prices.</p>'+
+    '<form class="stack" id="salesForm"><label>One sale per line (date, CAD price, sale ID)<textarea required id="soldRows" maxlength="60000" rows="5" placeholder="YYYY-MM-DD, 125.00, sale123">'+esc(lines)+'</textarea></label>'+
+    '<label class="check"><input type="checkbox" id="attestSales" required>I checked the identity, condition and final CAD price of each sale.</label><button class="outline">Calculate from sales</button></form></details>'+
+    '<small>Prices in the starter set are fictional examples. Card Radar has no live price feed.</small>')
+  submit('marketForm',()=>{
+    $('market').value=numberIn(val('marketInput'),.01)
+    low=null;book=null;marketExample=false;removeShare();calc();closeSheet()
+  })
+  submit('salesForm',()=>{
+    const candidate=parseVerified(val('soldRows'),active), checked=checkBook(active,candidate,new Map())
+    book=candidate;low=checked.low
+    $('market').value=checked.market;marketExample=false;removeShare();calc();closeSheet()
+    toast(checked.n+' sales checked. Market '+cad(checked.market)+' · lower quartile '+cad(checked.q25)+'.')
+  })
+}
+function verifySheet(){
+  const isOwn=active.kind==='own'
+  openSheet(isOwn?'Check the card':'Check listing title',badge(active)+'<p>'+esc(active.check)+'</p><p>'+(active.raw?'Look for corner damage, whitening, surface scratches or creases. Raw NM means ungraded, near mint.':'Match the holder, grade and serial number to the listing photos. '+(active.gradeName.includes('PSA')?external('https://www.psacard.com/en-CA/cert','Check a PSA certificate')+'.':''))+'</p>'+
+    (isOwn?'<p>Custom cards need a manual comparison. Check the player, edition and grade before buying.</p>':'<form class="stack" id="titleForm"><label>Listing title<textarea id="rawTitle" maxlength="700" rows="3" required placeholder="Paste the listing title here">'+esc(checkTitle)+'</textarea></label>'+
+     (active.raw?'<label class="check"><input id="manualNm" type="checkbox">I checked both sides and confirmed near mint.</label>':'')+
+     (active.kind==='pokemon'?'<label class="check"><input id="manualEnglish" type="checkbox">I confirmed this is the English printing.</label>':'')+
+     '<button class="mainButton">Check for conflicts</button><div id="checkResult" role="status"></div><button type="button" id="resetCheck" class="plain">Clear title check</button></form>')+
+     '<small>A title match cannot authenticate a card or prove its condition.</small>')
+  if(isOwn) return
+  const report=()=>{
+    html('checkResult',titleCheck?'<div class="callout '+titleCheck.state+'"><h3>'+({match:'The title fits this card',review:'Check more details',reject:'Do not rely on this match'})[titleCheck.state]+'</h3><p>'+esc(titleCheck.reason)+'.</p></div>':'')
+    show('resetCheck',!!titleCheck)
+  }
+  report()
+  $('rawTitle').oninput=()=>{
+    if($('manualNm')) $('manualNm').checked=false
+    if($('manualEnglish')) $('manualEnglish').checked=false
+    html('checkResult','')
+  }
+  submit('titleForm',()=>{
+    checkTitle=val('rawTitle')
+    titleCheck=identify(active,{title:checkTitle,language:$('manualEnglish')?.checked?'en':null,rawCondition:$('manualNm')?.checked?'nm':null})
+    removeShare();calc();report()
+  })
+  click('resetCheck',()=>{titleCheck=null;checkTitle='';removeShare();calc();closeSheet()})
+}
+async function copyText(str,button,field){
+  try{
+    if(!navigator.clipboard?.writeText) throw Error('Use the text field to copy.')
+    await navigator.clipboard.writeText(str)
+    const old=button.innerHTML
+    button.innerHTML=icon('check',16)+'Copied'
+    setTimeout(()=>button.innerHTML=old,1800)
+  }catch{
+    field.hidden=false;field.value=str;field.focus();field.select();field.setSelectionRange(0,str.length)
+    if(document.execCommand?.('copy')) button.innerHTML=icon('check',16)+'Copied'
+    else field.insertAdjacentHTML('beforebegin','<small>Select and copy this text.</small>')
+  }
+}
+function shareSheet(){
+  if(!current){toast('Check the amounts before sharing.');return}
+  openSheet('Share deal',badge(active)+
+    '<p>Anyone with this link can see the card, prices, costs, profit targets and any listing you attach. Your watchlist, title and individual sales stay private.</p>'+
+    '<label>Listing link <span class="muted">(optional)</span><input id="attach" type="url" value="'+esc(linkedListing)+'" placeholder="Full eBay or Marketplace item URL" maxlength="4000"></label>'+
+    '<small id="linkHint">Only the marketplace and listing ID are kept.</small>'+
+    '<div class="shareButtons"><button class="mainButton" id="dealCopy">'+icon('copy')+'Copy deal link</button>'+(navigator.share?'<button id="nativeShare" class="outline">'+icon('share')+'Share</button>':'')+'</div>'+
+    '<input class="copyField" aria-label="Deal link" id="shareValue" readonly hidden>'+
+    '<div class="separator"></div><h3>Just the app</h3><p class="fine">Open the hockey calculator with example prices.</p><button class="outline w100" id="appCopy">'+icon('link',17)+'Copy app link</button><input class="copyField" aria-label="App link" id="appValue" readonly hidden>')
+  const getLink=()=>{
+    const url=siteUrl+'#deal?'+encodeDeal(current,val('attach').trim())
+    decodeDeal(url.split('#deal?')[1])
+    show('sheetError',false)
+    return url
+  }
+  click('dealCopy',()=>{try{copyText(getLink(),$('dealCopy'),$('shareValue'))}catch(e){errorMsg(e)}})
+  click('appCopy',()=>copyText(siteUrl,$('appCopy'),$('appValue')))
+  if($('nativeShare')) click('nativeShare',async()=>{
+    try{await navigator.share({title:active.name+' · Card Radar',url:getLink()})}
+    catch(e){if(e.name!=='AbortError') errorMsg(e)}
+  })
+}
+function marketRows(d,routes){
+  const {online,local,urls}=routes
+  const searchRow=(amount,href,venue,ico,desc)=>amount==null?'<div class="linkRow unavailable">'+icon(ico,21)+'<span><b>'+venue+'</b><small>No positive offer meets your targets.</small></span></div>':
+    linkRow(href,venue+' · up to '+cad(amount),desc,ico)
+  return '<div class="linkGroup">'+
+    searchRow(online.maxItem,urls.ebay,'eBay Canada','bag','Buy It Now. Assumes '+cad(d.options.shipping)+' shipping and '+d.options.buyTaxPct+'% tax.')+
+    searchRow(local.maxItem,urls.facebook,'Toronto pickup','pin','Facebook Marketplace. Allows '+cad(d.options.pickup)+' for the trip.')+
+    '</div>'
+}
+function exampleWarning(d){
+  return d.marketExample?'<div class="callout review">These limits use an example market value. Check current sales before saving an alert.</div>':''
+}
+function findSheet(){
+  if(!current) return
+  const routes=findRoutes(current)
+  openSheet('Find listings',badge(active)+exampleWarning(current)+marketRows(current,routes)+
+    '<p>Check that the filters stayed on. Confirm the price is for one card, then verify delivery to your postal code or pickup in Toronto.</p>'+
+    '<p class="fine">For international listings, convert to CAD and use Final checkout to include duties, tax and shipping.</p>'+
+    '<div class="formButtons"><button class="plain" id="lookupSales">Check sales</button><button class="outline" id="toAlerts">'+icon('bell',17)+'Set up alert</button></div>')
+  click('lookupSales',salesSheet);click('toAlerts',()=>navigate('alerts'))
+}
+function aboutSheet(){
+  openSheet('How it works','<div class="steps"><div><h3>Pick one card</h3><p>Start with a hockey single or enter a custom card. Raw NM means ungraded and near mint. A graded card needs the same grading company and score.</p></div>'+
+    '<div><h3>Replace the example prices</h3><p>Enter the seller’s price. Use Check sales to see completed sales, then enter the typical selling price in CAD. Match the number, season, edition, grade and language. Use actual sale amounts, including accepted offers when known.</p></div>'+
+    '<div><h3>Check the maximum offer</h3><p>Choose pickup or eBay. Include the trip or shipping. The maximum offer is the most you can pay the seller while meeting all your goals. For Final checkout, use the full amount you’ll pay.</p></div>'+
+    '<div><h3>Find or share a deal</h3><p>Open matching listings, save a marketplace search or send the calculation to a friend. A green estimate means the arithmetic meets your goals. Inspect the photos and verify the actual costs before paying.</p></div></div>'+
+    '<p class="fine">Calculations run in your browser. There is no live inventory, authentication, guarantee of resale or background alert service here. Your settings, watchlist and alert log use this browser’s storage. External services have their own terms and privacy policies.</p>')
+}
+function creditsSheet(){
+  const photos=[
+    ['Auston Matthews','Auston_Matthews_playing_with_the_Maple_Leafs_in_2022_(Quintin_Soloviev)_(cropped).jpg','Quintin Soloviev','4.0'],
+    ['Connor Bedard','Connor_Bedard_(534004210941).jpg','Jenn G','2.0'],
+    ['Macklin Celebrini','Macklin_Celebrini_2025.jpg','pucksandpics','0'],
+    ['Connor McDavid','Connor_McDavid_2-FEB-2022_(cropped).jpg','All-Pro Reels','2.0'],
+    ['Cale Makar','Cale_Makar_playing_with_the_Avalanche_in_2020_(Quintin_Soloviev)_(cropped).jpg','Quintin Soloviev','4.0'],
+    ['Mitch Marner','Mitch_Marner_2020-01-09.jpg','Nickbarden','4.0']
+  ]
+  const attribution=photos.map(([name,file,by,license])=>'<li>'+external('https://commons.wikimedia.org/wiki/File:'+file,name)+' by '+by+' · '+(license==='0'?external('https://creativecommons.org/publicdomain/zero/1.0/','CC0 1.0'):external('https://creativecommons.org/licenses/by-sa/'+license+'/','CC BY-SA '+license))+'</li>').join('')
+  openSheet('Sources & credits','<h3>Pricing and fees</h3><p>All starter prices are fictional examples in CAD. Use '+external('https://www.ebay.ca/sh/research','eBay Product Research')+', '+external('https://www.sportscardspro.com/','SportsCardsPro')+' and '+external('https://tcgquery.com/','TCGQuery')+' to check sales. Confirm the currency. No third-party prices are republished here.</p><p>Verify your '+external('https://www.ebay.ca/help/selling/fees-credits-invoices/selling-fees?id=4822','eBay Canada seller fees')+' and '+external('https://www.ebay.ca/help/policies/member-behavior-policies/signature-confirmation-policy?id=5154','signature requirements')+'. Reserve rates and price reductions are adjustable estimates.</p>'+
+    '<h3>Player photographs</h3><p>These illustrative portraits from Wikimedia Commons are cropped and framed for this site. Each adaptation retains its original licence. They do not show the actual trading card.</p><ul class="sourceList">'+attribution+'</ul>'+
+    '<h3>Type</h3><p>'+external('https://github.com/rsms/inter','Inter')+' and '+external('https://github.com/jpt/barlow','Barlow Condensed')+' are distributed under the '+external('https://openfontlicense.org/open-font-license-official-text/','SIL Open Font License')+'.</p><p class="fine">An independent tool for collectors. No affiliation with any league, player, team, grading company or marketplace.</p>')
+}
+
+function persistSaved(){
+  const ok=writeLocal('saved',saved.map(({encoded,savedAt})=>({encoded,savedAt})))
+  updateStar()
+  return ok
+}
+function saveSnapshot(d){
+  const encoded=encodeDeal(d,d.listing), copy=decodeDeal(encoded)
+  const ix=saved.findIndex(item=>item.d.t.id===d.t.id)
+  if(ix!==-1) saved.splice(ix,1)
+  saved.unshift({d:copy,encoded,savedAt:new Date().toISOString()})
+  if(persistSaved()) toast(ix===-1?'Saved to your watchlist.':'Saved calculation updated.')
+}
+function openSaved(item){
+  removeShare();loadDeal(item.d);navigate('deal')
+}
+function manageSaved(entry){
+  const edited=page==='deal'&&current&&entry.d.t.id===current.t.id&&entry.encoded!==encodeDeal(current,current.listing)
+  openSheet('Saved card',badge(entry.d.t)+'<p>Saved asking price '+cad(entry.d.ask)+' · Market value '+cad(entry.d.market)+'.</p>'+
+    (edited?'<button class="mainButton" id="replaceSaved">Update with current prices</button>':'')+
+    '<button class="outline" id="seeSaved">View watchlist</button><button class="plain danger" id="removeSaved">Remove from watchlist</button>')
+  if(edited) click('replaceSaved',()=>{saveSnapshot(current);closeSheet()})
+  click('seeSaved',()=>navigate('saved'))
+  click('removeSaved',()=>{
+    saved.splice(saved.indexOf(entry),1);closeSheet()
+    if(persistSaved()) toast('Removed from watchlist.')
+    if(page==='saved') renderWatchlist()
+  })
+}
+function toggleSaved(){
+  const entry=saved.find(item=>item.d.t.id===active.id)
+  if(entry) manageSaved(entry)
+  else if(current) saveSnapshot(current)
+  else toast('Check the inputs before saving this deal.')
+}
+function renderWatchlist(){
+  if(!saved.length){
+    html('savedGrid','<div class="panel empty">'+icon('star',34)+'<h2>Save your first card</h2><p>Use the star on a card to keep its asking price, condition and offer limit together.</p><button class="mainButton" id="watchFirst">'+icon('cards')+'Choose a card</button></div>')
+    click('watchFirst',()=>picker());return
+  }
+  html('savedGrid','<div class="savedGrid">'+saved.map(({d,savedAt},index)=>{
+    const q=calculateDeal(d)
+    return '<article class="panel savedTile">'+
+      '<button class="savedPreview" data-open="'+index+'"><span class="tilePic">'+art(d.t)+'</span><span class="savedInfo"><b>'+esc(d.t.name)+'</b><small>'+esc(d.t.set)+' · #'+esc(d.t.number)+' · '+esc(d.t.gradeName)+'</small></span></button>'+
+      '<button class="glass save marked" aria-label="Manage '+esc(d.t.name)+'" data-manage="'+index+'">'+icon('star',19)+'</button>'+
+      '<div class="savedMoney">'+amountRow('Asking price',d.ask)+amountRow(d.route==='final'?'Max total':'Max offer',q.maxItem)+
+      '<div class="fine">'+(d.marketExample||d.askExample?'Example prices':new Date(savedAt).toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'}))+' · '+({pickup:'Toronto pickup',ebay:'eBay',final:'Checkout'})[d.route]+'</div></div>'+
+      '<div class="pair savedActions"><button class="outline" data-open="'+index+'">Check deal</button><button class="outline" data-notify="'+index+'">'+icon('bell',16)+'Alerts</button></div></article>'
+  }).join('')+'</div>')
+  all('[data-open]').forEach(b=>b.onclick=()=>openSaved(saved[Number(b.dataset.open)]))
+  all('[data-manage]').forEach(b=>b.onclick=()=>manageSaved(saved[Number(b.dataset.manage)]))
+  all('[data-notify]').forEach(b=>b.onclick=()=>{removeShare();loadDeal(saved[Number(b.dataset.notify)].d);navigate('alerts')})
+}
+function renderAlerts(){
+  html('alertRecipe','<div class="line"><h2>Set up a search</h2><button class="minor" id="alertChange">Change card</button></div>'+badge(active))
+  if(current){
+    const routes=findRoutes(current)
+    $('alertRecipe').insertAdjacentHTML('beforeend',exampleWarning(current)+marketRows(current,routes)+
+      '<div class="line"><button class="plain" id="alertBack">'+icon('edit',16)+'Edit prices</button><button class="plain" id="keywords">'+icon('copy',16)+'Copy eBay keywords</button></div>'+
+      '<input class="copyField" aria-label="eBay search keywords" id="keywordValue" readonly hidden>')
+    click('keywords',()=>copyText(routes.query,$('keywords'),$('keywordValue')))
+    click('alertBack',()=>navigate('deal'))
+  }else{
+    $('alertRecipe').insertAdjacentHTML('beforeend','<p>Check the inputs first to calculate a limit for this search.</p><button class="outline" id="editAlerts">Edit deal</button>')
+    click('editAlerts',()=>navigate('deal'))
+  }
+  click('alertChange',()=>picker())
+  drawLog()
+}
+function timeInput(str){return str?new Date(str).getTime():null}
+function localTime(ms){
+  const d=new Date(ms)
+  return new Date(ms-d.getTimezoneOffset()*60000).toISOString().slice(0,19)
+}
+function getLog(items){
+  if(!Array.isArray(items)||items.length>2500) throw Error('Use an exported alert log with up to 2,500 rows.')
+  const checked=items.map(r=>{
+    const card=r.custom?createCustom(r.custom):watches.find(t=>t.id===r.watch)
+    if(!card) throw Error('Unrecognized card in log.')
+    return {...validateObservation(r,[card]),...(card.kind==='own'?{custom:customData(card)}:{})}
+  })
+  pilotSummary(checked)
+  return checked
+}
+function customData(t){
+  return {name:t.name,set:t.set,number:t.number,gradeName:t.gradeName,raw:t.raw,ask:t.sampleAsk,market:t.sampleMarket}
+}
+let observations
+try{observations=getLog(readLocal('log',[]))}catch{observations=[]}
+function logSheet(){
+  const timeField=(id,name,v='')=>'<label>'+name+'<input type="datetime-local" step="1" id="'+id+'" value="'+v+'"></label>'
+  const canConfirm=current&&!current.askExample&&!current.marketExample&&(!titleCheck||titleCheck.state==='match')
+  openSheet('Log a find',badge(active)+'<form id="logForm" class="stack"><label>Listing link<input type="url" id="logLink" placeholder="Full eBay or Marketplace item URL" required value="'+esc(linkedListing)+'"></label>'+
+    selectBox('sourceName','Where did you find it?',Object.entries(channels).filter(([k])=>k!=='radar'),val('route')==='pickup'?'local':'native')+
+    '<div class="pair">'+selectBox('available','Still available?',[['unsure','Unknown'],['yes','Yes'],['gone','Sold or gone']],'unsure')+
+    selectBox('sameCard','Exact card?',[['unsure','Unknown'],['exact','Yes'],['wrong','No']],'unsure')+'</div>'+
+    timeField('whenOpened','Opened (local time)',localTime(Date.now()))+
+    '<details class="settingsGroup"><summary>Measure alert speed'+icon('arrow',16)+'</summary><div class="stack">'+timeField('whenPosted','Listing posted (optional)')+timeField('whenReceived','Alert received (optional)')+'</div></details>'+
+    (canConfirm?'<label class="check"><input id="confirmed" type="checkbox">I checked the real total of '+cad(latest.landed)+' and estimated profit of '+cad(latest.profit)+'.</label>':'<p class="fine">To record a profit estimate, enter real prices and resolve any title conflicts first.</p>')+
+    '<button class="mainButton">Save to alert log</button></form>')
+  submit('logForm',()=>{
+    const r=validateObservation({url:val('logLink'),watch:active.id,channel:val('sourceName'),received:timeInput(val('whenReceived')),posted:timeInput(val('whenPosted')),opened:timeInput(val('whenOpened')),live:val('available'),identity:val('sameCard'),confirmed:!!$('confirmed')?.checked,net:latest?.profit,cost:latest?.landed,pass:latest?.pass},[active])
+    if(active.kind==='own') r.custom=customData(active)
+    observations=getLog([r,...observations]);linkedListing=r.url
+    closeSheet();writeLocal('log',observations);drawLog()
+  })
+}
+function drawLog(){
+  $('exportLog').disabled=!observations.length
+  if(!observations.length){
+    html('logBody','<div class="panel empty smallEmpty">'+icon('timer',28)+'<h3>No finds logged yet</h3><p>Record alerts here to see which source gets you to the right card while it’s still available. Your log stays on this browser.</p><button class="outline" id="firstLog">Log a find</button></div>')
+    click('firstLog',logSheet);return
+  }
+  const report=pilotSummary(observations)
+  html('logBody','<div class="panel inset logList"><h3>'+report.unique+' unique listing'+(report.unique===1?'':'s')+' · '+report.viable+' available and on target</h3>'+
+    report.bySource.map(g=>'<p class="fine">'+esc(channels[g.channel])+' · '+g.exact+' exact matches in '+g.n+' finds'+(g.latency.n?' · Median alert time '+g.latency.seconds+'s':'')+'</p>').join('')+
+    observations.map((r,i)=>{
+      const t=r.custom?createCustom(r.custom):watches.find(t=>t.id===r.watch)
+      return '<div class="logRow"><span>'+external(r.url,esc(t.name)+' · '+esc(t.gradeName))+'<small>'+esc(channels[r.channel])+' · '+new Date(r.opened).toLocaleDateString('en-CA')+'</small></span><span>'+({exact:'Exact match',wrong:'Wrong card',unsure:'Unverified'})[r.identity]+'<small>'+({yes:'Available',gone:'Gone',unsure:'Availability unknown'})[r.live]+(r.confirmed?' · '+signed(r.net):'')+'</small></span><button class="circle" data-delete="'+i+'" aria-label="Remove log entry">'+icon('close',16)+'</button></div>'
+    }).join('')+'</div>')
+  all('[data-delete]').forEach(b=>b.onclick=()=>{
+    openSheet('Remove this find?','<p>This removes one entry from the alert log on this device.</p><div class="pair"><button class="outline" id="cancelDelete">Cancel</button><button class="outline danger" id="confirmDelete">Remove</button></div>')
+    click('cancelDelete',closeSheet)
+    click('confirmDelete',()=>{
+      observations.splice(Number(b.dataset.delete),1)
+      closeSheet();writeLocal('log',observations);drawLog()
+    })
+  })
+}
+function exportLog(){
+  const blob=new Blob([JSON.stringify({entries:observations},null,2)+'\n'],{type:'application/json'})
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(blob);a.download='card-radar-finds.json';a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1600)
+}
+async function importLog(){
+  try{
+    const file=$('logFile').files[0]
+    if(!file) return
+    if(file.size>1500000) throw Error('Choose an alert log smaller than 1.5 MB.')
+    const raw=JSON.parse(await file.text())
+    const rows=getLog(Array.isArray(raw)?raw:raw.entries)
+    const keys=new Set(observations.map(pilotKey))
+    const fresh=rows.filter(r=>!keys.has(pilotKey(r)))
+    observations=getLog([...fresh,...observations])
+    if(writeLocal('log',observations)) toast('Added '+fresh.length+' new entries.')
+    drawLog()
+  }catch(e){toast(e instanceof SyntaxError?'Choose an exported alert log.':e.message)}
+  finally{$('logFile').value=''}
+}
+
+function initialize(){
+  placeIcons()
+  $('sheet').addEventListener('close',()=>{if(!$('sheet').open) document.body.classList.remove('modal')})
+  $('sheet').addEventListener('click',e=>{
+    if(e.target!==$('sheet')) return
+    const r=e.target.getBoundingClientRect()
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) closeSheet()
+  })
+  click('dismiss',closeSheet)
+  all('nav [data-page]').forEach(b=>b.onclick=()=>navigate(b.dataset.page))
+  click('home',()=>navigate('deal'));click('jumpResult',()=>jump($('result')))
+  click('change',()=>picker(active.kind==='pokemon'?'pokemon':'hockey'))
+  click('browse',()=>picker());click('newSaved',()=>picker())
+  click('settings',settingsSheet);click('adjust',settingsSheet)
+  click('save',toggleSaved)
+  click('about',aboutSheet);click('credits',creditsSheet)
+  click('share',shareSheet)
+  click('shareMobile',()=>{if(page==='deal') shareSheet();else appSheet()})
+  click('editMarket',salesSheet);click('verify',verifySheet)
+  click('find',findSheet);click('createAlert',()=>navigate('alerts'))
+  click('logAction',logSheet);click('exportLog',exportLog)
+  click('importLog',()=>$('logFile').click());change('logFile',importLog)
+  click('reset',()=>{
+    options={...sessionSettings};$('route').value='pickup'
+    choose(active.kind==='own'?watches[0]:active,false)
+    $('explain').open=false;toast('Example prices and your default costs restored.')
+  })
+  all('#exit button').forEach(b=>b.onclick=()=>{
+    if(exitRoute===b.dataset.exit) return
+    exitRoute=b.dataset.exit;removeShare();syncSell();calc()
+    if(exitRoute==='cash') $('offer').focus({preventScroll:true})
+  })
+  for(const id of ['ask','market','travel','offer','cashTrip']){
+    const el=$(id)
+    el.addEventListener('input',()=>{
+      removeShare()
+      if(id==='market'){marketExample=false;low=null;book=null}
+      if(id==='ask') askExample=false
+      calc()
+    })
+  }
+  change('route',()=>{removeShare();syncBuy();calc()})
+  if(window.IntersectionObserver){
+    new IntersectionObserver(items=>{
+      const box=items[0].boundingClientRect
+      resultVisible=items[0].isIntersecting||box.top<0;mobileBar()
+    },{rootMargin:'0px 0px -156px 0px'}).observe($('result'))
+  }
+  const fromLink=()=>{
+    if(location.hash.startsWith('#deal?')){
+      try{loadDeal(decodeDeal(location.hash.slice(6)),true);navigate('deal');return}
+      catch{toast('This deal link is incomplete. Showing a fresh example.')}
+    }
+    if(location.hash==='#workspace') return
+    options={...sessionSettings}
+    choose(watches[0],false)
+  }
+  window.addEventListener('hashchange',fromLink)
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden && book){
+      calc()
+      if(page==='alerts') renderAlerts()
+    }
+  })
+  fromLink()
+  if(!current && !latest && !$('playerName').textContent) choose(watches[0],false)
+}
+function appSheet(){
+  openSheet('Share Card Radar','<p>Send the hockey calculator to a friend. The link opens the starter example.</p><button class="mainButton" id="appCopy">'+icon('link',17)+'Copy app link</button><input class="copyField" aria-label="App link" id="appValue" readonly hidden>')
+  click('appCopy',()=>copyText(siteUrl,$('appCopy'),$('appValue')))
+}
+initialize()
+
+})();</script>
+</body></html>
